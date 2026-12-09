@@ -45,7 +45,7 @@ export type Comparison = {
   updated: string;
 };
 
-const UPDATED = "2026-08-03";
+const UPDATED = "2026-12-08";
 
 export const comparisons: Comparison[] = [
   {
@@ -72,9 +72,13 @@ export const comparisons: Comparison[] = [
       { feature: "Tabs", shuffle: true, them: true },
       { feature: "Fuzzy command palette", shuffle: "⌘P, millisecond", them: false },
       { feature: "In-place typo-tolerant filter", shuffle: true, them: "Basic search" },
+      { feature: "Preview pane (code, Markdown, CSV, PDF, video)", shuffle: true, them: "Quick Look / basic" },
+      { feature: "Undo for file operations", shuffle: "Move, copy, rename, trash, symlink", them: "Partial" },
+      { feature: "Built-in SFTP", shuffle: "Saved servers", them: false },
       { feature: "Optional terminal / shell mode", shuffle: true, them: false },
       { feature: "Deep theming (color presets)", shuffle: true, them: false },
       { feature: "Cloud drives auto-detected", shuffle: true, them: true },
+      { feature: "Can open folders instead of Finder", shuffle: "Optional", them: "Default" },
       { feature: "Apple Silicon native", shuffle: true, them: true },
     ],
     verdict:
@@ -82,7 +86,7 @@ export const comparisons: Comparison[] = [
     faqs: [
       {
         q: "Can Shuffle replace Finder on macOS?",
-        a: "Shuffle runs alongside Finder as a separate app. You can use it for day-to-day file management and still fall back to Finder anytime - macOS keeps Finder as the system file manager, but nothing stops you from making Shuffle your primary one.",
+        a: "Shuffle runs alongside Finder as a separate app, using the same shortcuts and copy/paste that works with Finder. Turn on 'Open folders in Shuffle' in Settings and it becomes the default app for folders, so 'open .' in Terminal and folders opened from other apps land in Shuffle. Finder stays installed, so you can switch back anytime.",
       },
       {
         q: "Is Shuffle faster than Finder?",
@@ -120,6 +124,9 @@ export const comparisons: Comparison[] = [
       { feature: "Tabs", shuffle: true, them: true },
       { feature: "Fuzzy command palette", shuffle: "⌘P", them: false },
       { feature: "Drop stack / shelf", shuffle: false, them: true },
+      { feature: "Batch rename", shuffle: true, them: true },
+      { feature: "Preview pane", shuffle: "Code, Markdown, CSV, PDF, media", them: true },
+      { feature: "Undo for file operations", shuffle: true, them: true },
       { feature: "Deep theming", shuffle: true, them: "Limited" },
       { feature: "Terminal mode", shuffle: true, them: "Built-in terminal" },
       { feature: "Footprint", shuffle: "Small, native", them: "Heavier" },
@@ -147,9 +154,9 @@ export const comparisons: Comparison[] = [
     description:
       "Shuffle vs ForkLift - a free, open source, GPU-rendered macOS file manager versus the popular paid dual-pane manager known for remote connections and sync.",
     intro:
-      "ForkLift is a well-loved paid dual-pane file manager famous for its remote connections (SFTP, S3, WebDAV) and sync. Shuffle is a free, open source alternative focused on local speed and a fast keyboard-driven core.",
+      "ForkLift is a well-loved paid dual-pane file manager famous for its remote connections (SFTP, S3, WebDAV) and sync. Shuffle is a free, open source alternative focused on speed and a fast keyboard-driven core, with built-in SFTP and cloud-drive support.",
     quickAnswer:
-      "Shuffle is a free, open source alternative to the paid ForkLift. Choose Shuffle if your work is mostly local and you want the fastest, cleanest GPU-rendered browsing with a command palette at no cost; choose ForkLift if you constantly connect to remote servers (SFTP, S3, WebDAV) and want first-class built-in sync, which are ForkLift's core strengths.",
+      "Shuffle is a free, open source alternative to the paid ForkLift. Choose Shuffle if you want the fastest, cleanest GPU-rendered browsing with a command palette, a preview pane and SFTP at no cost; choose ForkLift if you need S3, WebDAV and other protocols beyond SFTP, or folder sync, which are ForkLift's core strengths.",
     bestFor: {
       shuffle:
         "People who mainly manage local files and want maximum speed, a command palette, and no license fee.",
@@ -162,22 +169,23 @@ export const comparisons: Comparison[] = [
       { feature: "Dual-pane view", shuffle: true, them: true },
       { feature: "Tabs", shuffle: true, them: true },
       { feature: "Fuzzy command palette", shuffle: "⌘P", them: false },
-      { feature: "Remote (SFTP/S3/WebDAV)", shuffle: "Mounted volumes", them: "First-class, built in" },
+      { feature: "SFTP", shuffle: "Saved servers, remote previews", them: true },
+      { feature: "S3 / WebDAV / FTP", shuffle: "Via mounted volumes", them: "Built in" },
       { feature: "Folder sync", shuffle: false, them: true },
       { feature: "Deep theming", shuffle: true, them: "Limited" },
       { feature: "Large-directory performance", shuffle: "GPU-smooth", them: "Good" },
       { feature: "Apple Silicon native", shuffle: true, them: true },
     ],
     verdict:
-      "If remote connections and sync are central to your day, ForkLift is purpose-built for that and worth its price. If your work is mostly local and you want the fastest, cleanest browsing experience for free, Shuffle is the better fit.",
+      "If S3, WebDAV and folder sync are central to your day, ForkLift is purpose-built for that and worth its price. If you mostly work locally, over SFTP, or in cloud-drive folders and want the fastest, cleanest browsing experience for free, Shuffle is the better fit.",
     faqs: [
       {
         q: "Is Shuffle a free alternative to ForkLift?",
-        a: "Yes. Shuffle is free and open source, while ForkLift is a paid app. For local file management Shuffle matches most of the daily workflow; ForkLift still leads on built-in remote servers and sync.",
+        a: "Yes. Shuffle is free and open source, while ForkLift is a paid app. Shuffle matches most of the daily workflow, including SFTP; ForkLift still leads on S3/WebDAV support and folder sync.",
       },
       {
         q: "Does Shuffle support SFTP and cloud servers like ForkLift?",
-        a: "Shuffle shows mounted volumes and cloud drives (Dropbox, Google Drive, OneDrive, iCloud) automatically and has a Connect to Server dialog, but it does not aim to replace ForkLift's deep, first-class remote protocol support and sync engine.",
+        a: "Shuffle has built-in SFTP with saved servers and remote previews in the sidebar, and Dropbox, Google Drive, OneDrive and iCloud appear automatically with sync badges, download-on-demand and Free Up Space. ForkLift still covers more protocols (S3, WebDAV, FTP) natively and has a folder-sync engine, which Shuffle does not.",
       },
     ],
     updated: UPDATED,
@@ -235,7 +243,7 @@ export const comparisons: Comparison[] = [
     intro:
       "Commander One is a freemium, Norton Commander-style dual-pane file manager with FTP and cloud features gated behind a Pro upgrade. Shuffle is fully free and open source, focused on native GPU speed and a clean core.",
     quickAnswer:
-      "Shuffle is a completely free, open source alternative to Commander One, whose FTP, cloud mounting, and archive features are reserved for a paid Pro tier. Choose Shuffle if you want a fast, good-looking, GPU-rendered dual-pane manager for local work with nothing gated; choose Commander One Pro if you specifically need its built-in FTP, cloud mounting, and archive tools in one paid app.",
+      "Shuffle is a completely free, open source alternative to Commander One, whose FTP, cloud mounting, and archive features are reserved for a paid Pro tier. Choose Shuffle if you want a fast, good-looking, GPU-rendered dual-pane manager - SFTP and cloud drives included - with nothing gated; choose Commander One Pro if you specifically need FTP, cloud mounting, and full archive editing in one paid app.",
     bestFor: {
       shuffle:
         "People who want a completely free, fast, open source dual-pane manager with a modern UI.",
@@ -248,8 +256,8 @@ export const comparisons: Comparison[] = [
       { feature: "Dual-pane view", shuffle: true, them: true },
       { feature: "Tabs", shuffle: true, them: true },
       { feature: "Fuzzy command palette", shuffle: "⌘P", them: false },
-      { feature: "FTP / cloud mounting", shuffle: "Mounted volumes", them: "Pro feature" },
-      { feature: "Archive browsing", shuffle: "Planned", them: true },
+      { feature: "SFTP & cloud drives", shuffle: "Free, built in", them: "Pro feature" },
+      { feature: "Archive contents", shuffle: "Zip/tar listings in preview", them: true },
       { feature: "Deep theming", shuffle: true, them: "Limited" },
       { feature: "Footprint", shuffle: "Small, native", them: "Heavier" },
       { feature: "Apple Silicon native", shuffle: true, them: true },
@@ -292,8 +300,9 @@ export const comparisons: Comparison[] = [
       { feature: "Dual-pane / split view", shuffle: true, them: true },
       { feature: "Tabs", shuffle: true, them: true },
       { feature: "Fuzzy command palette", shuffle: "⌘P", them: true },
+      { feature: "Preview pane", shuffle: true, them: true },
       { feature: "Deep theming", shuffle: true, them: true },
-      { feature: "Apple Silicon native", shuffle: true, them: "N/A" },
+      { feature: "Apple Silicon & Intel", shuffle: "Universal binary", them: "N/A" },
     ],
     verdict:
       "File Pilot is excellent - but it's Windows-only, so there's no version to install on a Mac. Shuffle was directly inspired by it and brings the same GPU-rendered, power-user-first approach to macOS, for free and open source.",

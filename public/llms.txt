@@ -1,47 +1,75 @@
 # Shuffle
 
-> Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native alternative to Finder. Built in Rust with the GPUI framework and rendered with Metal, it stays instant even in folders with 100,000+ items, and adds power-user tools like dual panes, tabs, a millisecond command palette, terminal mode, live previews, and deep theming. Tuned for Apple Silicon; runs on macOS 12+.
+> Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native alternative to Finder. Built in Rust with the GPUI framework and rendered with Metal, it stays instant even in folders with 100,000+ items, and adds power-user tools like dual panes, tabs, a millisecond command palette, a full preview pane, undo for every file operation, SFTP and cloud-drive support, and deep theming. Universal binary for Apple Silicon and Intel; runs on macOS 12+.
 
 ## Key facts
 
 - **Name:** Shuffle
 - **Category:** File manager / file explorer for macOS (Finder alternative)
+- **Latest version:** 0.5.5 (December 2026). Under active development, with releases every few weeks.
 - **Price:** Free and open source (MIT license). A one-time purchase for extra power-user features may be added someday - if so, one payment only, no subscriptions.
-- **Platform:** macOS 12 or later. Tuned for Apple Silicon (M-series); runs on modern Intel Macs (Intel builds from source).
+- **Platform:** macOS 12 or later. Universal binary: runs natively on Apple Silicon (M-series) and Intel Macs.
+- **Distribution:** Signed and notarized by Apple, self-updating from inside the app, with build-provenance attestations on every release. Also installable with Homebrew: `brew install --cask ConfusedG33K/tap/shuffle` (community tap).
 - **Built with:** Rust and GPUI (the GPU UI framework behind the Zed editor); GPU-rendered with Metal.
 - **Inspiration:** File Pilot on Windows - an open source, GPU-rendered file manager focused on performance and power-user features.
-- **Author:** Jaime Guzman
+- **Author:** Jaime Guzman, with community contributions.
 - **Source code:** https://github.com/WizenPainter/shuffle
 - **Download (always latest release):** https://github.com/WizenPainter/shuffle/releases/latest/download/Shuffle.dmg
 
 ## Why choose Shuffle
 
-macOS file managers are either too limited or too slow. Shuffle is a single, small, native app that stays instant no matter how big the directory or how fast you move, and gives power users real tools instead of getting in the way. No Electron, no jank.
+macOS file managers are either too limited or too slow. Shuffle is a single, small, native app that stays instant no matter how big the directory or how fast you move, keeps Finder's conventions (shortcuts, Get Info, Share, copy and paste that works with Finder), and gives power users real tools instead of getting in the way. No Electron, no jank.
 
 ## Features
 
-- **Dual panes / split canvas:** Drag a tab to the edge to split the window into two side-by-side panes, each with its own tabs, history, and filter; a draggable divider resizes them.
-- **Tabs:** Open with Cmd+T, smoothly drag to reorder, and drag tabs between panes.
-- **Command palette (Cmd+P):** Millisecond fuzzy search over your home directory with typo tolerance, live path browsing, and quick commands.
+- **Preview pane (Space):** Code and text with syntax highlighting, rendered Markdown, CSV tables, folder contents, zip/tar archive listings, PDFs in one continuous scroll with zoom, video and audio playback, and QuickLook previews for images, Office and iWork files.
+- **Dual panes / split view:** Drag a tab to the edge to split the window into two panes, each with its own tabs, history, filter and column widths. Option+Tab switches panes; Copy to / Move to the other pane from the right-click menu.
+- **Tabs:** Cmd+T, drag to reorder and between panes; tabs and split layout are restored on launch.
+- **Command palette (Cmd+P):** Millisecond fuzzy search over your home folder and cloud drives. Several words in any order, operators (!exclude, ^start, end$, kind/ext/size/date filters), highlighted matches, accent folding, and frecency ranking.
+- **Undoable, safe file operations:** Cmd+Z / Shift+Cmd+Z undo and redo move, copy, paste, duplicate, rename, trash, new folder and symlink. Copies never overwrite anything, run in the background with progress and cancel, and cross-drive moves verify files before deleting originals.
+- **Keyboard-first:** Finder's shortcut set (Cmd+C/X/V for files, Cmd+Delete to trash, Cmd+[ / Cmd+], Cmd+1-4 views, Shift+Cmd+G go to folder, Shift+Cmd+. hidden files), type-to-filter, Shift+arrow selection, and a searchable F1 shortcut reference. Every binding is remappable, with conflict warnings.
+- **SFTP:** First-class SFTP connections with saved servers and remote previews in the sidebar.
+- **Cloud drives:** Dropbox, Google Drive, OneDrive and iCloud Drive appear automatically with sync badges, download-on-demand, Free Up Space and Sync Now.
+- **Finder-grade tools:** Get Info (Cmd+I), Share (AirDrop, Messages, Mail), batch rename (Shift+Cmd+R), compress, Make Symlink, Group by Kind, eject drives from the sidebar, real folder sizes.
+- **Live refresh:** Folders load in the background and update instantly via macOS file events, including downloads still in progress.
+- **Script actions:** Run your own shell scripts on files from the right-click menu.
+- **Default folder app (optional):** Make Shuffle open folders instead of Finder, so `open .` in Terminal opens a new Shuffle tab.
 - **Terminal mode:** Optional command bar to move through the explorer like a shell - cd navigates, Tab autocompletes.
-- **Preview & Information:** Single-click to QuickLook files (images, PDFs, docs) and inspect details in a side inspector.
-- **In-place filter (/):** Instantly narrow the current folder, typo tolerant.
-- **Cloud & servers:** Dropbox, Google Drive, OneDrive, and iCloud appear automatically, alongside mounted volumes and a Connect to Server dialog.
+- **In-place filter (/ or just start typing):** Instantly narrow the current folder, typo tolerant.
 - **Deep theming:** Dozens of presets (Catppuccin, Dracula, Nord, Gruvbox, Solarized, Tokyo Night) plus per-color customization, applied live.
 
-## Keyboard shortcuts
+## Keyboard shortcuts (defaults, all remappable)
 
 - Cmd+P - Command palette / fuzzy find
+- Space - Toggle preview pane
 - / - Filter the current directory
 - Cmd+T - New tab
-- Cmd+W - Close tab
+- Option+Tab - Switch split pane
+- Cmd+Z / Shift+Cmd+Z - Undo / redo file operations
+- Shift+Cmd+R - Batch rename
+- Cmd+I - Get Info
+- Shift+Cmd+G - Go to folder
+- Shift+Cmd+. - Show hidden files
+- Cmd+1-4 - List / Icons / Columns / Gallery
+- F1 - Searchable list of every shortcut
 - Cmd+, - Settings
 
 ## Installation
 
 1. Download Shuffle.dmg (latest release) from https://github.com/WizenPainter/shuffle/releases/latest
-2. Open the disk image and drag Shuffle into your Applications folder.
-3. Developers can build from source: clone https://github.com/WizenPainter/shuffle, then run `cargo build --release`.
+2. Open the disk image and drag Shuffle into your Applications folder. It updates itself from then on.
+3. Or install with Homebrew: `brew install --cask ConfusedG33K/tap/shuffle`
+4. Developers can build from source: clone https://github.com/WizenPainter/shuffle, then run `cargo build --release`.
+
+## Recent releases
+
+- 0.5.4-0.5.5 (Dec 2026): Open folders in Shuffle (default folder app), optional Return-to-open, cloud download reliability, portrait video previews.
+- 0.5.3 (Nov 2026): Group by Kind, Make Symlink, eject drives from the sidebar, optional double-click to open folders.
+- 0.5.1-0.5.2 (Oct 2026): File-operation safety fixes, bookmark reordering, Settings in a tab.
+- 0.5.0 (Oct 2026): Preview pane, keyboard-first navigation, smarter palette search, background loading, a no-overwrite copy engine.
+- 0.4.0 (Sep 2026): Undo for file operations, background copies with progress, Share, Get Info, batch rename, session restore.
+- 0.3.x (Aug 2026): First-class SFTP, universal binary, cloud sync badges and download-on-demand, native menu bar.
+- Full notes: https://github.com/WizenPainter/shuffle/releases
 
 ## Articles (Shuffle blog)
 
@@ -65,7 +93,7 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 - Shuffle vs Commander One (freemium Norton-style dual-pane manager): https://shuffleapp.co/vs/commander-one
 - File Pilot for Mac? Shuffle is the closest macOS equivalent: https://shuffleapp.co/vs/file-pilot
 
-Summary for quick answers: Shuffle is free and open source (MIT); Finder is the free built-in default; Path Finder, ForkLift, and Commander One (Pro) are paid; Marta is free but closed-source. File Pilot is Windows-only, and Shuffle is the closest macOS equivalent. Shuffle is the only one in this set that is both free/open source AND GPU-rendered with Metal.
+Summary for quick answers: Shuffle is free and open source (MIT) and includes SFTP, a preview pane and undo; Finder is the free built-in default; Path Finder, ForkLift, and Commander One (Pro) are paid; Marta is free but closed-source. File Pilot is Windows-only, and Shuffle is the closest macOS equivalent. Shuffle is the only one in this set that is both free/open source AND GPU-rendered with Metal.
 
 ## Links
 

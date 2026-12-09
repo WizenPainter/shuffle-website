@@ -17,9 +17,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-6 text-sm text-white/55">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/55">
           <a href="/#features" className="transition-colors hover:text-white">
             Features
+          </a>
+          <a href="/#whats-new" className="transition-colors hover:text-white">
+            What&apos;s new
           </a>
           <a href="/#download" className="transition-colors hover:text-white">
             Download

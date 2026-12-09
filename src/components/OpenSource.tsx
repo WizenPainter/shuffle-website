@@ -1,5 +1,17 @@
 import { site } from "@/lib/site";
 import { GitHubIcon } from "./icons";
+import SectionHeading from "./SectionHeading";
+
+/** Community members credited in release notes for code, fixes and reports. */
+const contributors = [
+  "f-peng",
+  "callumenator",
+  "simplaerai-sv",
+  "KaKi87",
+  "PWS-DevRel",
+  "podgerg",
+  "ConfusedG33K",
+];
 
 const buildSteps = [
   "xcodebuild -downloadComponent MetalToolchain",
@@ -14,13 +26,12 @@ export default function OpenSource() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Open source / pricing */}
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand-300">
-              Open source, forever
-            </p>
-            <h2 className="mt-3 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-              Free core. Pay only if you want more.
-            </h2>
-            <p className="mt-4 text-lg text-white/60">
+            <SectionHeading
+              align="left"
+              eyebrow="Open source, forever"
+              title="Free core. Pay only if you want more."
+            />
+            <p className="mt-5 text-lg leading-relaxed text-white/60">
               Shuffle is fully open source under the MIT license - the complete
               app is free to use, inspect, and build yourself. A one-time
               purchase for extra power-user features may come someday - but if
@@ -28,16 +39,16 @@ export default function OpenSource() {
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+              <div className="card p-6">
                 <div className="flex items-baseline gap-1">
                   <span className="text-3xl font-bold text-white">Free</span>
                 </div>
                 <p className="mt-1 text-sm text-white/50">The full app, today</p>
                 <ul className="mt-4 space-y-2 text-sm text-white/70">
                   {[
-                    "Dual panes & tabs",
-                    "Command palette & filter",
-                    "Deep theming",
+                    "Dual panes, tabs & preview pane",
+                    "Command palette, undo, SFTP & cloud",
+                    "Deep theming & script actions",
                     "All source on GitHub",
                   ].map((t) => (
                     <li key={t} className="flex items-center gap-2">
@@ -77,7 +88,7 @@ export default function OpenSource() {
 
           {/* Build from source */}
           <div className="lg:pl-4">
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">
               For developers
             </p>
             <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -133,6 +144,36 @@ export default function OpenSource() {
               <GitHubIcon className="h-5 w-5" />
               github.com/WizenPainter/shuffle
             </a>
+
+            <div className="mt-10 border-t border-white/[0.07] pt-8">
+              <p className="text-sm text-white/55">
+                Built in the open, with features, fixes, reviews and the
+                Homebrew tap from:
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {contributors.map((name) => (
+                  <li key={name}>
+                    <a
+                      href={`https://github.com/${name}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1 pl-1 pr-3 text-sm text-white/70 transition-colors hover:border-brand-400/40 hover:text-white"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://github.com/${name}.png?size=48`}
+                        alt=""
+                        width={22}
+                        height={22}
+                        loading="lazy"
+                        className="h-[22px] w-[22px] rounded-full bg-white/10"
+                      />
+                      @{name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

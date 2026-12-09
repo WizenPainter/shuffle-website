@@ -36,6 +36,8 @@ export const metadata: Metadata = {
     "GPU rendered file manager",
     "dual pane file manager macOS",
     "File Pilot for Mac",
+    "SFTP file manager Mac",
+    "Finder preview pane",
     "Rust macOS app",
   ],
   authors: [{ name: site.author }],
@@ -66,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description:
-      "A free, open source, GPU-rendered Finder alternative for macOS. Native speed, dual panes, a command palette, and deep theming.",
+      "A free, open source, GPU-rendered Finder alternative for macOS. Native speed, dual panes, a command palette, a preview pane, undo, and SFTP.",
     images: ["/og.jpg"],
   },
   robots: {
@@ -103,6 +105,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-ink text-[#e8edf7]">
         <JsonLd />
+        <div aria-hidden className="grain" />
         {children}
         <Analytics />
       </body>

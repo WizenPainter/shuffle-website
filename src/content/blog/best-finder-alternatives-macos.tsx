@@ -167,8 +167,10 @@ export default function BestFinderAlternativesMacos() {
         anywhere in milliseconds, and <code>/</code> filters the current
         directory in place as you type. Dual panes are created by dragging a
         tab to the window edge; each pane keeps its own tabs, history, and
-        filter. There is a terminal mode, QuickLook previews, cloud-drive
-        integration, and theming that goes well beyond an accent color. We
+        filter. Space opens a preview pane for code, Markdown, CSV, PDFs,
+        video and archives; <code>⌘Z</code> undoes moves, copies, renames and
+        trash; and there is built-in SFTP, cloud-drive sync controls, a
+        terminal mode, and theming that goes well beyond an accent color. We
         wrote about{" "}
         <Link href="/blog/building-shuffle-rust-gpui">
           how it is built
@@ -177,10 +179,11 @@ export default function BestFinderAlternativesMacos() {
       </p>
       <p>
         The honest caveats: Shuffle is young. It does not yet match the
-        two-decade feature accretion of Path Finder or ForkLift&apos;s remote
-        protocol support, some edge cases are still being sanded down, and it
-        is macOS-only (12+). Prebuilt binaries target Apple Silicon; Intel
-        users currently need to build from source. If you want a batteries-included
+        two-decade feature accretion of Path Finder, and while it has
+        built-in SFTP, it does not cover ForkLift&apos;s S3/WebDAV support or
+        folder sync. Some edge cases are still being sanded down, and it is
+        macOS-only (12+), shipped as a universal build for Apple Silicon and
+        Intel. If you want a batteries-included
         veteran, look below - if you want the fastest thing on this list and
         are happy filing an issue when you hit a gap, this is it.
       </p>

@@ -10,7 +10,7 @@ export const site = {
   // One-sentence factual summary, reused across metadata and structured data
   // so search engines and AI assistants get a single consistent description.
   description:
-    "Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native Finder alternative with dual panes, tabs, a millisecond command palette, terminal mode, live previews, and deep theming. Built in Rust for Apple Silicon.",
+    "Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native Finder alternative with dual panes, tabs, a millisecond command palette, a full preview pane, undoable file operations, SFTP and cloud drives, and deep theming. Built in Rust; universal for Apple Silicon and Intel.",
   // GitHub repo, in "owner/name" form - the single source for every GitHub URL.
   githubRepo: "WizenPainter/shuffle",
   githubUrl: "https://github.com/WizenPainter/shuffle",
@@ -28,6 +28,12 @@ export const site = {
   releasesApiUrl:
     "https://api.github.com/repos/WizenPainter/shuffle/releases/latest",
   minMacOS: "macOS 12+",
+  // Latest shipped version, used for structured data and static copy. The
+  // download buttons read the live version from the GitHub API, so this only
+  // needs bumping when the site content is refreshed for a new release.
+  version: "0.5.5",
+  // Homebrew cask (community-maintained tap).
+  brewCommand: "brew install --cask ConfusedG33K/tap/shuffle",
   price: 0,
   license: "MIT",
   language: "Rust",
@@ -54,7 +60,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What is Shuffle?",
-    a: "Shuffle is a free and open source file manager for macOS - a fast, native alternative to Finder. It is GPU-rendered with Metal and built in Rust, so it stays instant even in folders with 100,000+ items, and adds power-user tools like dual panes, tabs, a command palette, and deep theming.",
+    a: "Shuffle is a free and open source file manager for macOS - a fast, native alternative to Finder. It is GPU-rendered with Metal and built in Rust, so it stays instant even in folders with 100,000+ items, and adds power-user tools like dual panes, tabs, a command palette, a full preview pane, undo for every file operation, SFTP, and deep theming.",
   },
   {
     q: "Is Shuffle free?",
@@ -62,19 +68,27 @@ export const faqs: Faq[] = [
   },
   {
     q: "Is Shuffle a good Finder alternative?",
-    a: "Shuffle is designed as a Finder alternative for power users who find macOS file managers either too limited or too slow. It offers dual-pane split views, tabs, a millisecond fuzzy command palette, an optional terminal mode, QuickLook previews, an in-place filter, automatic cloud drive integration, and dozens of themes - all with native, GPU-rendered speed.",
+    a: "Shuffle is designed as a Finder alternative for power users. It keeps Finder's conventions (the same shortcuts, Get Info, Share, Quick Look, copy and paste that works with Finder) and adds dual-pane split views, tabs that restore on launch, a millisecond fuzzy command palette, a preview pane for code, Markdown, CSV, PDFs, video and archives, undo for every file operation, SFTP servers, cloud-drive sync controls, and dozens of themes - all with native, GPU-rendered speed.",
   },
   {
-    q: "What are the system requirements?",
-    a: "Shuffle runs on macOS 12 or later. It is tuned for Apple Silicon (M-series) Macs and is a standard Metal app, so it also runs on modern Intel Macs (Intel builds from source).",
+    q: "Does Shuffle run on Intel Macs?",
+    a: "Yes. Shuffle ships as a universal binary, so the same download runs natively on Apple Silicon (M-series) and Intel Macs. It requires macOS 12 or later.",
   },
   {
     q: "How do I install Shuffle?",
-    a: "Download the Shuffle.dmg from the website, open it, and drag Shuffle into your Applications folder. Developers can also clone the GitHub repository and build it from source with Rust and Cargo.",
+    a: "Download Shuffle.dmg from the website, open it, and drag Shuffle into your Applications folder. It is signed and notarized by Apple and updates itself from inside the app. You can also install it with Homebrew: brew install --cask ConfusedG33K/tap/shuffle.",
+  },
+  {
+    q: "Can Shuffle open folders instead of Finder?",
+    a: "Yes. Turn on 'Open folders in Shuffle' in Settings > General and Shuffle becomes the default app for folders, so running 'open .' in Terminal or opening a folder from another app opens it in a new Shuffle tab. Turn it off to hand folders back to Finder.",
+  },
+  {
+    q: "Does Shuffle support SFTP and cloud drives?",
+    a: "Yes. Shuffle has first-class SFTP connections with saved servers and remote previews in the sidebar. Dropbox, Google Drive, OneDrive and iCloud Drive appear automatically with sync badges, download-on-demand, Free Up Space and Sync Now, and the command palette searches them too.",
   },
   {
     q: "Is Shuffle open source?",
-    a: "Yes. Shuffle is fully open source under the MIT license, written in Rust with the GPUI framework (the GPU UI toolkit behind the Zed editor). The complete source code is available on GitHub at github.com/WizenPainter/shuffle.",
+    a: "Yes. Shuffle is fully open source under the MIT license, written in Rust with the GPUI framework (the GPU UI toolkit behind the Zed editor). The complete source code is on GitHub at github.com/WizenPainter/shuffle, and every release ships with build-provenance attestations you can verify.",
   },
 ];
 
@@ -94,80 +108,181 @@ export const clips: Record<string, Clip> = {
   },
 };
 
+export type FeatureIcon =
+  | "split"
+  | "preview"
+  | "palette"
+  | "keyboard"
+  | "undo"
+  | "cloud"
+  | "tabs"
+  | "refresh"
+  | "tools"
+  | "script"
+  | "theme"
+  | "terminal"
+  | "shield"
+  | "folder";
+
 export type Feature = {
   key: string;
-  emoji: string;
+  icon: FeatureIcon;
   title: string;
   description: string;
   shortcut?: string;
+  /** Short bullet points shown on the large cards. */
+  points?: string[];
+  /** Small chips pinned to the bottom of a large card. */
+  tags?: string[];
 };
 
+/** The headline capabilities, shown as large cards. */
 export const features: Feature[] = [
   {
-    key: "split",
-    emoji: "🪟",
-    title: "Dual panes / split canvas",
+    key: "preview",
+    icon: "preview",
+    title: "A real preview pane",
     description:
-      "Drag a tab to the edge to split the window into two side-by-side panes - each with its own tabs, history, and filter - and a draggable divider resizes them.",
+      "Press Space and see what's inside without opening anything - generated in-process, cached, and never stale.",
+    shortcut: "Space",
+    points: [
+      "Code with syntax highlighting, rendered Markdown, CSV tables",
+      "PDFs in one continuous scroll with zoom",
+      "Video and audio play right in the pane",
+      "Zip and tar archive listings, folder contents",
+    ],
+    tags: [".rs", ".md", ".csv", ".pdf", ".mp4", ".mp3", ".zip", ".docx", ".key"],
   },
   {
-    key: "tabs",
-    emoji: "🗂️",
-    title: "Tabs that flow",
+    key: "split",
+    icon: "split",
+    title: "Dual panes / split view",
     description:
-      "Open as many as you need, smoothly drag to reorder, and drag tabs between panes.",
-    shortcut: "⌘T",
+      "Drag a tab to the edge to split the window. Each pane keeps its own tabs, history, filter and column widths.",
+    shortcut: "⌥Tab",
+    points: [
+      "Copy to / Move to the other pane in one click",
+      "Make Symlink drops the link in the other pane",
+      "Your tabs and split come back on launch",
+    ],
   },
   {
     key: "palette",
-    emoji: "⚡",
+    icon: "palette",
     title: "Command palette",
     description:
-      "Millisecond fuzzy search over your home directory with typo tolerance, live path browsing, and quick commands.",
+      "Millisecond fuzzy search across your home folder and cloud drives, with the files you visit most ranked first.",
     shortcut: "⌘P",
+    points: [
+      "Several words in any order: project main",
+      "Operators: !exclude, ^start, end$, kind/ext/size/date",
+      "Matched letters highlighted, accents folded (café)",
+    ],
   },
   {
-    key: "terminal",
-    emoji: "⌨️",
-    title: "Terminal mode",
+    key: "undo",
+    icon: "undo",
+    title: "File operations you can undo",
     description:
-      "An optional command bar to move through the explorer like a shell - cd navigates, Tab autocompletes paths and commands.",
+      "⌘Z reverses moves, copies, renames, trash, new folders and symlinks. Big copies run in the background with progress and cancel.",
+    shortcut: "⌘Z",
+    points: [
+      "Copies never overwrite anything",
+      "Cross-drive moves verify before deleting originals",
+      "Undo keeps copies you've edited since",
+    ],
+    tags: ["Move", "Copy", "Paste", "Duplicate", "Rename", "Trash", "New folder", "Symlink"],
   },
   {
-    key: "preview",
-    emoji: "👁️",
-    title: "Preview & Information",
+    key: "keyboard",
+    icon: "keyboard",
+    title: "Keyboard-first, Finder-familiar",
     description:
-      "Single-click a file to QuickLook it - images, PDFs, docs - and inspect its details in a side inspector.",
-  },
-  {
-    key: "filter",
-    emoji: "🔎",
-    title: "In-place filter",
-    description:
-      "Instantly narrow the current folder as you type, with the same typo tolerance as search.",
-    shortcut: "/",
+      "The shortcuts you already know, plus type-to-filter, ⇧-arrow selection and a searchable F1 reference. Every binding is yours to change.",
+    shortcut: "F1",
   },
   {
     key: "cloud",
-    emoji: "☁️",
-    title: "Cloud & servers",
+    icon: "cloud",
+    title: "SFTP & cloud drives",
     description:
-      "Dropbox, Google Drive, OneDrive, and iCloud show up automatically, alongside mounted volumes and a Connect to Server dialog.",
-  },
-  {
-    key: "theme",
-    emoji: "🎨",
-    title: "Deep theming",
-    description:
-      "Dozens of presets - Catppuccin, Dracula, Nord, Gruvbox, Solarized, Tokyo Night - plus per-color customization applied live.",
+      "Saved SFTP servers with remote previews. Dropbox, Google Drive, OneDrive and iCloud with sync badges, download-on-demand, Free Up Space and Sync Now.",
   },
 ];
 
-export const shortcuts: { keys: string; action: string }[] = [
-  { keys: "⌘P", action: "Command palette / fuzzy find" },
-  { keys: "/", action: "Filter the current directory" },
-  { keys: "⌘T", action: "New tab" },
-  { keys: "⌘W", action: "Close tab" },
-  { keys: "⌘,", action: "Settings" },
+/** Everything else, shown as a compact grid under the headline cards. */
+export const moreFeatures: Feature[] = [
+  {
+    key: "tabs",
+    icon: "tabs",
+    title: "Tabs that flow",
+    description: "Drag to reorder, drag between panes, restored on launch.",
+    shortcut: "⌘T",
+  },
+  {
+    key: "tools",
+    icon: "tools",
+    title: "Finder-grade tools",
+    description:
+      "Get Info, Share (AirDrop, Messages, Mail), batch rename, compress, Group by Kind.",
+    shortcut: "⇧⌘R",
+  },
+  {
+    key: "refresh",
+    icon: "refresh",
+    title: "Always live",
+    description:
+      "Folders load in the background and update instantly - even while a download is still growing.",
+  },
+  {
+    key: "script",
+    icon: "script",
+    title: "Script actions",
+    description: "Run your own shell scripts on files from the right-click menu.",
+  },
+  {
+    key: "folder",
+    icon: "folder",
+    title: "Your default folder app",
+    description:
+      "Optionally make Shuffle open folders, so 'open .' in Terminal lands in a new tab.",
+  },
+  {
+    key: "terminal",
+    icon: "terminal",
+    title: "Terminal mode",
+    description: "A command bar to move like a shell - cd navigates, Tab completes.",
+  },
+  {
+    key: "theme",
+    icon: "theme",
+    title: "Deep theming",
+    description:
+      "Catppuccin, Dracula, Nord, Gruvbox, Tokyo Night and more, plus per-color tuning.",
+  },
+  {
+    key: "shield",
+    icon: "shield",
+    title: "Notarized & self-updating",
+    description:
+      "Signed by Apple, universal binary, verifiable builds, updates from inside the app.",
+  },
+];
+
+export type Shortcut = { keys: string[]; action: string };
+
+/** Default bindings (all rebindable in Settings > Keybinds). */
+export const shortcuts: Shortcut[] = [
+  { keys: ["⌘", "P"], action: "Command palette" },
+  { keys: ["Space"], action: "Toggle preview pane" },
+  { keys: ["/"], action: "Filter this folder" },
+  { keys: ["⌘", "T"], action: "New tab" },
+  { keys: ["⌥", "Tab"], action: "Switch split pane" },
+  { keys: ["⌘", "Z"], action: "Undo file operation" },
+  { keys: ["⇧", "⌘", "R"], action: "Batch rename" },
+  { keys: ["⌘", "I"], action: "Get Info" },
+  { keys: ["⇧", "⌘", "G"], action: "Go to folder" },
+  { keys: ["⇧", "⌘", "."], action: "Show hidden files" },
+  { keys: ["⌘", "1–4"], action: "List · Icons · Columns · Gallery" },
+  { keys: ["F1"], action: "Every shortcut, searchable" },
 ];

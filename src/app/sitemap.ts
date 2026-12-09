@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: site.url,
-      lastModified: new Date("2026-07-18"),
+      lastModified: new Date("2026-12-08"),
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}/vs`,
-      lastModified: new Date("2026-08-03"),
+      lastModified: new Date("2026-12-08"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

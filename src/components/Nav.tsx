@@ -7,13 +7,11 @@ import { DownloadIcon, GitHubIcon } from "./icons";
 
 const links = [
   { href: "/#features", label: "Features" },
-  { href: "/#showcase", label: "In action" },
-  { href: "/#download", label: "Download" },
-  { href: "/#open-source", label: "Open source" },
+  { href: "/#whats-new", label: "What's new" },
   { href: "/#roadmap", label: "Roadmap" },
-  { href: "/#faq", label: "FAQ" },
   { href: "/vs", label: "Compare" },
   { href: "/blog", label: "Blog" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Nav() {

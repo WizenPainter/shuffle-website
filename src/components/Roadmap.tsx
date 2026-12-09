@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import SectionHeading from "./SectionHeading";
 
 type RoadmapItem = {
   title: string;
@@ -18,30 +19,35 @@ const ROADMAP_FILE_URL = `${site.githubUrl}/blob/master/ROADMAP.md`;
  * Shown until ROADMAP.md exists in the GitHub repo (and whenever the fetch
  * fails). Keep it a rough mirror of the real file.
  */
+const VOTE = `${site.githubUrl}/discussions`;
 const FALLBACK: RoadmapSection[] = [
   {
     heading: "Now",
     items: [
       { title: "Signed and notarized releases", done: true },
-      { title: "Toolbar search and always-visible filter", done: true },
-      { title: "Word-wise text selection in palette and path bar", done: true },
-      { title: "Performance polish for very large directories", done: false },
+      { title: "In-app self-updater", note: "updates now keep your permissions", done: true },
+      { title: "Tabs and split panes with precise drag & drop", done: true },
+      { title: "Live folder refresh", note: "new downloads appear instantly", done: true },
+      { title: "Search upgrades", note: "content search + kind/ext/size/date filters", done: true },
+      { title: "Script actions", note: "run your own shell scripts from the right-click menu", done: true },
+      { title: "Smoother, more premium feel everywhere", done: false, voteUrl: `${VOTE}/1` },
     ],
   },
   {
     heading: "Next",
     items: [
-      { title: "Batch rename", done: false },
-      { title: "Archive browsing", note: "peek into zips without extracting", done: false },
-      { title: "Customizable keyboard shortcuts", done: false },
-      { title: "Finder tags support", done: false },
+      { title: "First-class SFTP connections", note: "saved servers, remote previews, sidebar", done: true },
+      { title: "Better cloud drive integration", note: "sync badges, download-on-demand, free up space", done: true },
+      { title: "More Quick Actions per file type", note: "batch rename, convert, PDF tools", done: false, voteUrl: `${VOTE}/2` },
+      { title: "Restore tabs & split layout on launch", done: true },
     ],
   },
   {
     heading: "Later",
     items: [
-      { title: "Plugin / scripting API", done: false },
-      { title: "Prebuilt Intel binaries", done: false },
+      { title: "Discover Macs & servers on the local network", note: "Bonjour/SMB", done: false, voteUrl: `${VOTE}/5` },
+      { title: "Preview more file types & archive browsing", note: "code, Markdown, CSV, PDF, video, audio, archives", done: true },
+      { title: "Richer plugin runtime", note: "embedded Lua or WASM", done: false },
       { title: "Localization", done: false },
       { title: "Maybe: a one-time Pro purchase", note: "never a subscription", done: false },
     ],
@@ -123,13 +129,8 @@ export default function Roadmap() {
     <section id="roadmap" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-300">
-            Roadmap
-          </p>
-          <h2 className="mt-3 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-            What&apos;s next for Shuffle
-          </h2>
-          <p className="mt-4 text-lg text-white/60">
+          <SectionHeading align="left" eyebrow="Roadmap" title="You pick what's next" />
+          <p className="mt-5 text-lg leading-relaxed text-white/60">
             Built in the open. This board reads straight from{" "}
             <a
               href={ROADMAP_FILE_URL}
@@ -139,8 +140,9 @@ export default function Roadmap() {
             >
               ROADMAP.md
             </a>{" "}
-            in the GitHub repo{live ? "" : " (snapshot shown)"} - plans can and
-            do change based on feedback.
+            in the GitHub repo{live ? "" : " (snapshot shown)"}, and the
+            order follows community votes - hit Vote on anything you want
+            sooner.
           </p>
         </div>
 
@@ -149,7 +151,7 @@ export default function Roadmap() {
             const badge =
               BADGE_STYLES[section.heading.toLowerCase()] ?? BADGE_STYLES.later;
             return (
-              <div key={section.heading} className="glass rounded-2xl p-6">
+              <div key={section.heading} className="card p-6">
                 <span
                   className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ${badge}`}
                 >
@@ -201,14 +203,14 @@ export default function Roadmap() {
         <p className="mt-8 text-sm text-white/45">
           Want something on this list?{" "}
           <a
-            href={`${site.githubUrl}/issues`}
+            href={`${site.githubUrl}/discussions/categories/ideas`}
             target="_blank"
             rel="noreferrer"
             className="text-brand-300 underline-offset-4 hover:underline"
           >
-            Open an issue on GitHub
+            Propose it in GitHub Ideas
           </a>{" "}
-          - feature requests genuinely steer priorities.
+          - requests genuinely steer priorities.
         </p>
       </div>
     </section>

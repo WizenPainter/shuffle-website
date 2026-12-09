@@ -6,6 +6,8 @@ import Download from "@/components/Download";
 import OpenSource from "@/components/OpenSource";
 import Roadmap from "@/components/Roadmap";
 import Faq from "@/components/Faq";
+import Keyboard from "@/components/Keyboard";
+import WhatsNew from "@/components/WhatsNew";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -16,6 +18,8 @@ export default function Home() {
         <Hero />
         <Features />
         <Showcase />
+        <Keyboard />
+        <WhatsNew />
         <Download />
         <OpenSource />
         <Roadmap />
