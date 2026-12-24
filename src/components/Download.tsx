@@ -27,7 +27,8 @@ export default function Download() {
           <div className="grid-texture pointer-events-none absolute inset-0 opacity-60" />
 
           <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-            <div>
+            {/* min-w-0 lets the long Homebrew command truncate on phones */}
+            <div className="min-w-0">
               <Image
                 src="/logo.png"
                 alt=""
@@ -62,7 +63,7 @@ export default function Download() {
               <BrewCommand className="mt-3 max-w-md" />
             </div>
 
-            <ol className="space-y-3">
+            <ol className="min-w-0 space-y-3">
               {steps.map((s, i) => (
                 <li
                   key={s.title}

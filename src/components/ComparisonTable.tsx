@@ -45,7 +45,9 @@ export default function ComparisonTable({
   rows: CompareRow[];
 }) {
   return (
-    <div className="table-scroll -mx-1 overflow-x-auto">
+    // `relative` keeps the absolutely positioned sr-only labels inside the scroll
+    // area; without it they widen the whole page on phones.
+    <div className="table-scroll relative -mx-1 overflow-x-auto">
       <table className="w-full min-w-[520px] border-collapse text-sm">
         <thead>
           <tr className="border-b border-white/10 text-left">

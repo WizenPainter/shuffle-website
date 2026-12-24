@@ -28,7 +28,7 @@ export default function OpenSource() {
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Open source / pricing */}
-          <div>
+          <div className="min-w-0">
             <SectionHeading
               align="left"
               eyebrow="Open source, forever"
@@ -90,7 +90,7 @@ export default function OpenSource() {
           </div>
 
           {/* Build from source */}
-          <div className="lg:pl-4">
+          <div className="min-w-0 lg:pl-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">
               For developers
             </p>
