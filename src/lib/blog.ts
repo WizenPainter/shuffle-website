@@ -20,7 +20,7 @@ export const posts: BlogPost[] = [
     title: "File Explorer for Mac: a guide for Windows switchers",
     description:
       "The macOS file explorer is Finder. How to cut and paste, type a path, open with the keyboard, and get a folder tree or split view on a Mac.",
-    date: "2026-12-23",
+    date: "2026-12-24",
     readingTime: "7 min read",
     tags: ["macOS", "Guides"],
   },
@@ -30,7 +30,7 @@ export const posts: BlogPost[] = [
     description:
       "Shuffle and Strata Files are free and open source, ForkLift suits servers, Path Finder has the most tools. Ten apps compared on price and license.",
     date: "2026-07-14",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
     readingTime: "11 min read",
     tags: ["Comparisons", "macOS"],
   },

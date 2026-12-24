@@ -144,7 +144,7 @@ export const comparisons: Comparison[] = [
         a: "Path Finder has years of accumulated features like the drop stack, modules, and a built-in terminal panel. Shuffle deliberately keeps a smaller, faster core and adds a command palette and GPU rendering instead.",
       },
     ],
-    updated: "2026-12-23",
+    updated: "2026-12-24",
   },
   {
     slug: "forklift",
