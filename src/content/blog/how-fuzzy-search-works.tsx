@@ -144,7 +144,7 @@ export default function HowFuzzySearchWorks() {
       <p>
         Fuzzy matching quietly became a standard interface: Sublime
         Text&apos;s Goto Anything popularized it in 2008, VS&nbsp;Code&apos;s{" "}
-        <code>⌘P</code> made it universal, <code>fzf</code> brought it to the
+        <code>⌘P</code> made it universal, <code>fzf</code>{" "}brought it to the
         shell, and launchers like Alfred and Raycast brought it to the whole
         OS. File managers were late to the party - Finder still offers only
         exact-prefix &quot;type-select&quot; and full Spotlight search, with

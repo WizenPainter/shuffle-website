@@ -156,7 +156,7 @@ export default function WhyIsFinderSlow() {
 
       <div className="callout">
         <p>
-          <strong>TL;DR</strong> - turn off icon previews and
+          <strong>TL;DR</strong>{" "}- turn off icon previews and
           &quot;Calculate all sizes,&quot; stop <code>.DS_Store</code>{" "}
           writes on network shares, check your cloud sync client and
           Spotlight, relaunch Finder - and if that&apos;s still not enough,

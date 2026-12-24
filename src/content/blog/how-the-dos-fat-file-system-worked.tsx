@@ -49,7 +49,7 @@ export default function HowTheDosFatFileSystemWorked() {
       <ol>
         <li>
           <strong>Boot sector</strong> (sector 0). The first bytes are a jump
-          instruction and then the <em>BIOS Parameter Block</em> - a little
+          instruction and then the <em>BIOS Parameter Block</em>{" "}- a little
           table declaring the volume&apos;s geometry: bytes per sector,
           sectors per cluster, number of FATs, root-directory entry count,
           total sectors. Everything else on the disk is found by arithmetic
@@ -67,7 +67,7 @@ export default function HowTheDosFatFileSystemWorked() {
           two copies of one structure, and good luck.
         </li>
         <li>
-          <strong>Root directory</strong> - a fixed-size array of 32-byte
+          <strong>Root directory</strong>{" "}- a fixed-size array of 32-byte
           entries; 224 of them (14 sectors) on a 1.44&nbsp;MB floppy. Fixed
           means fixed: a full root directory refused new files even with free
           space remaining. Subdirectories, added in DOS 2.0, are ordinary
@@ -138,7 +138,7 @@ export default function HowTheDosFatFileSystemWorked() {
               <td>0x1A</td>
               <td>2</td>
               <td>
-                <strong>First cluster</strong> - the head of the file&apos;s
+                <strong>First cluster</strong>{" "}- the head of the file&apos;s
                 chain
               </td>
             </tr>
@@ -165,7 +165,7 @@ export default function HowTheDosFatFileSystemWorked() {
 
       <h2>The table itself: a linked list on disk</h2>
       <p>
-        Notice what the directory entry does <em>not</em> contain: any list of
+        Notice what the directory entry does <em>not</em>{" "}contain: any list of
         where the file&apos;s data lives, beyond the first cluster. That job
         belongs to the FAT, and its trick is worth savoring. The table has one
         entry per cluster in the data area - entry 7 corresponds to cluster 7
@@ -201,7 +201,7 @@ export default function HowTheDosFatFileSystemWorked() {
       <p>Here is the walk, on a miniature volume you can click:</p>
       <FatDiskMap />
       <p>
-        The demo&apos;s fragmented <code>GAME.EXE</code> is the design&apos;s
+        The demo&apos;s fragmented <code>GAME.EXE</code>{" "}is the design&apos;s
         weakness made visible. Because each link is only found by reading the
         previous one, a badly fragmented file on a real disk meant a seek per
         hop - and the table gives you no way to ask &quot;where are all my
@@ -213,7 +213,7 @@ export default function HowTheDosFatFileSystemWorked() {
       <p>
         When you ran <code>DEL LETTER.TXT</code>, DOS did two cheap things: it
         overwrote the first byte of the directory entry&apos;s name with the
-        marker <code>0xE5</code> (&quot;this slot is reusable&quot;), and it
+        marker <code>0xE5</code>{" "}(&quot;this slot is reusable&quot;), and it
         walked the FAT chain setting each entry back to zero. That is all. The
         data clusters were not touched, and the rest of the directory entry - 
         including the extension, the size, and crucially the{" "}
@@ -262,7 +262,7 @@ export default function HowTheDosFatFileSystemWorked() {
           dozen megabytes.
         </li>
         <li>
-          <strong>FAT16</strong> (PC&nbsp;DOS 3.0, 1984) - 16-bit entries,
+          <strong>FAT16</strong>{" "}(PC&nbsp;DOS 3.0, 1984) - 16-bit entries,
           up to 65,524 clusters, arriving with the PC/AT&apos;s hard disk.
           Other 16-bit fields still capped volumes at 32&nbsp;MB until
           Compaq&apos;s DOS 3.31 (1987) widened the sector count, taking
@@ -271,7 +271,7 @@ export default function HowTheDosFatFileSystemWorked() {
           (&quot;slack space&quot;) was the practical scandal of FAT16.
         </li>
         <li>
-          <strong>FAT32</strong> (Windows&nbsp;95 OSR2, 1996) - 32-bit
+          <strong>FAT32</strong>{" "}(Windows&nbsp;95 OSR2, 1996) - 32-bit
           entries of which 28 bits are used, lifting volumes to 2&nbsp;TB and
           letting clusters shrink back to sane sizes. The root directory also
           finally became an ordinary cluster chain instead of a fixed array.
@@ -282,7 +282,7 @@ export default function HowTheDosFatFileSystemWorked() {
 
       <h2>The long-filename hack, and exFAT</h2>
       <p>
-        Windows&nbsp;95 needed <code>Letter to Grandma.doc</code> on a file
+        Windows&nbsp;95 needed <code>Letter to Grandma.doc</code>{" "}on a file
         system whose directory entry physically holds eleven characters.
         Microsoft&apos;s solution, <strong>VFAT long filenames</strong>, is a
         beloved dirty trick: store the long name in extra 32-byte directory
@@ -297,7 +297,7 @@ export default function HowTheDosFatFileSystemWorked() {
         pattern.
       </p>
       <p>
-        <strong>exFAT</strong> (2006, built for flash media and made the
+        <strong>exFAT</strong>{" "}(2006, built for flash media and made the
         mandatory format for SDXC cards) is the family&apos;s modernization:
         64-bit file sizes, a real free-space bitmap so allocation no longer
         scans the table, and optional contiguous-file flags that skip chain
@@ -313,7 +313,7 @@ export default function HowTheDosFatFileSystemWorked() {
         ownership or permissions - any process could touch any byte. No
         journaling or copy-on-write: interrupt a write at the wrong moment and
         the two FAT copies could disagree, orphaning chains (<code>CHKDSK</code>
-        &apos;s famous <code>FILE0001.CHK</code> files were exactly these
+        &apos;s famous <code>FILE0001.CHK</code>{" "}files were exactly these
         recovered orphans). No checksums, no snapshots, no hard links, no
         atomic anything. Those are the problems that HFS+, NTFS, ext4, and
         eventually APFS were built to solve - we walk through how your

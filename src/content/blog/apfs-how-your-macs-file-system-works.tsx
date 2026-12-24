@@ -79,7 +79,7 @@ export default function ApfsHowYourMacsFileSystemWorks() {
         number. File and directory records live in B-trees, one file-system
         tree per volume (where HFS+ had a single catalog file for the whole
         disk, a genuine bottleneck under parallel load). Objects refer to one
-        another through an <em>object map</em> that translates a virtual
+        another through an <em>object map</em>{" "}that translates a virtual
         object ID plus a transaction ID into a physical location - the
         indirection that lets a snapshot say &quot;give me every object as
         of transaction 4,180&quot; and get a consistent historical view of
@@ -103,7 +103,7 @@ export default function ApfsHowYourMacsFileSystemWorks() {
         This is exposed to every application through the{" "}
         <code>clonefile()</code> system call, and Finder&apos;s Duplicate,{" "}
         <code>cp -c</code>, and any decent{" "}
-        <Link href="/">file manager</Link> use it automatically. It is also
+        <Link href="/">file manager</Link>{" "}use it automatically. It is also
         why the &quot;copying&quot; progress bar behaves so differently
         depending on destination - more on that below.
       </p>
@@ -162,7 +162,7 @@ export default function ApfsHowYourMacsFileSystemWorks() {
         allocate space only for ranges actually written - a 100&nbsp;GB
         virtual-machine disk image that contains 12&nbsp;GB of data occupies
         12&nbsp;GB (HFS+ allocated the full amount). And APFS can maintain{" "}
-        <strong>running size totals for directories</strong> (fast directory
+        <strong>running size totals for directories</strong>{" "}(fast directory
         sizing), so asking &quot;how big is this folder?&quot; doesn&apos;t
         have to mean statting a hundred thousand descendants - one of several
         traversal costs that make folder listings slower than they should be,
@@ -174,7 +174,7 @@ export default function ApfsHowYourMacsFileSystemWorks() {
       <ul>
         <li>
           <strong>&quot;Free space&quot; is a negotiation.</strong> Snapshots
-          retain deleted data, and macOS counts space it <em>could</em> free
+          retain deleted data, and macOS counts space it <em>could</em>{" "}free
           (old snapshots, caches - &quot;purgeable&quot; space) as
           available. So Finder, <code>df</code>, and Disk Utility can all
           report different numbers, and deleting 50&nbsp;GB of files may free
@@ -202,7 +202,7 @@ export default function ApfsHowYourMacsFileSystemWorks() {
           exceed the disk.
         </li>
         <li>
-          <strong>Erasing is instantaneous.</strong> Because encrypted
+          <strong>Erasing is instantaneous.</strong>{" "}Because encrypted
           volumes are unreadable without their keys, &quot;Erase All Content
           and Settings&quot; just destroys the keys - no multi-hour
           overwrite pass required.
@@ -315,7 +315,7 @@ export default function ApfsHowYourMacsFileSystemWorks() {
 
       <div className="callout">
         <p>
-          <strong>TL;DR</strong> - APFS replaced 1998-vintage HFS+ in 2017 by
+          <strong>TL;DR</strong>{" "}- APFS replaced 1998-vintage HFS+ in 2017 by
           converting devices in place. It never overwrites metadata
           (copy-on-write + checkpoints = crash safety without a journal),
           which makes duplicates instant shared-block clones and whole-volume

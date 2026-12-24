@@ -88,14 +88,14 @@ export default function BuildingShuffleRustGpui() {
       </p>
       <ul>
         <li>
-          <strong>Hybrid retained / immediate mode.</strong> Application
+          <strong>Hybrid retained / immediate mode.</strong>{" "}Application
           state lives in long-lived entities, but the element tree is
           rebuilt each time a view renders, immediate-mode style. You get
           the &quot;UI as a function of state&quot; mental model React
           popularized, without a browser attached.
         </li>
         <li>
-          <strong>GPU rasterization via Metal.</strong> Elements are not
+          <strong>GPU rasterization via Metal.</strong>{" "}Elements are not
           painted into CPU bitmaps. Each frame is emitted as primitives - 
           quads, shadows, paths, glyph runs from a cached atlas - and
           shaders rasterize them. Frame cost is so low that 120&nbsp;Hz
@@ -145,7 +145,7 @@ export default function BuildingShuffleRustGpui() {
         than it is: Zed is a large, production-quality GPUI application with
         readable source, so nearly every question has an answer somewhere in
         it. How do you build a virtualized list? Read{" "}
-        <code>uniform_list</code> and its call sites. How does focus
+        <code>uniform_list</code>{" "}and its call sites. How does focus
         management work? Zed&apos;s panels show you. What does a correct
         keymap integration look like? It is in there too. A real fraction of
         early Shuffle development was two windows side by side: our code on
@@ -159,7 +159,7 @@ export default function BuildingShuffleRustGpui() {
 
       <h2>The architecture that fell out</h2>
       <p>
-        <strong>Virtualized everything.</strong> Every file list in Shuffle
+        <strong>Virtualized everything.</strong>{" "}Every file list in Shuffle
         is windowed: the directory listing is data in memory, and only the
         rows intersecting the viewport are built into elements each frame.
         GPUI&apos;s design makes this natural - since the element tree is
@@ -198,7 +198,7 @@ export default function BuildingShuffleRustGpui() {
         wait.
       </p>
       <p>
-        <strong>Event-driven, not polled.</strong> Cached state is only
+        <strong>Event-driven, not polled.</strong>{" "}Cached state is only
         trustworthy if invalidation is reliable, so Shuffle leans on
         FSEvents, macOS&apos;s filesystem notification API. Open panes
         subscribe to their directories and update when the OS reports a
@@ -216,7 +216,7 @@ export default function BuildingShuffleRustGpui() {
         Finder - plugins included.
       </p>
       <p>
-        <strong>Theming as data.</strong> Because GPUI computes every color
+        <strong>Theming as data.</strong>{" "}Because GPUI computes every color
         and metric at render time rather than baking them into platform
         widgets, deep theming came almost free. Shuffle&apos;s themes are
         declarative files covering the full surface - panes, palette,
@@ -245,7 +245,7 @@ export default function BuildingShuffleRustGpui() {
         where the time went.
       </p>
       <p>
-        <strong>Drag-and-drop between panes.</strong> Dual panes exist so
+        <strong>Drag-and-drop between panes.</strong>{" "}Dual panes exist so
         you can drag files between them, and drag-and-drop sits exactly on
         the seam between our renderer and the platform. Within a window,
         GPUI sees the drag; the moment it must interoperate with Finder and
@@ -309,15 +309,15 @@ export default function BuildingShuffleRustGpui() {
           on GitHub
         </a>{" "}
         and issues and PRs are welcome. And if you just want a faster file
-        manager, <Link href="/">Shuffle</Link> runs on macOS&nbsp;12 and
+        manager, <Link href="/">Shuffle</Link>{" "}runs on macOS&nbsp;12 and
         later - open your worst directory and see.
       </p>
 
       <div className="callout">
         <p>
-          <strong>TL;DR</strong> - we built a Finder alternative in Rust on
+          <strong>TL;DR</strong>{" "}- we built a Finder alternative in Rust on
           GPUI, Zed&apos;s Metal-backed UI framework: virtualized lists,
-          a background index behind the <code>⌘P</code> palette, FSEvents
+          a background index behind the <code>⌘P</code>{" "}palette, FSEvents
           for invalidation, native QuickLook, themes as data. The young
           ecosystem means reading Zed&apos;s source as documentation and
           building text editing and drag-and-drop yourself - the payoff is

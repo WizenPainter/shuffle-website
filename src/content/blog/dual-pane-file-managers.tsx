@@ -20,7 +20,7 @@ export default function DualPaneFileManagers() {
       <p>
         Norton Commander was written by John Socha and published by Peter
         Norton Computing in 1986, into a world where managing files meant
-        typing <code>COPY C:\REPORTS\*.DOC A:\</code> and hoping you had
+        typing <code>COPY C:\REPORTS\*.DOC A:\</code>{" "}and hoping you had
         spelled both paths right. Socha&apos;s insight was to keep the
         command line&apos;s precision but make the file system{" "}
         <em>visible</em>: two side-by-side panels, each showing a directory,
@@ -60,7 +60,7 @@ export default function DualPaneFileManagers() {
       <h2>The orthodox tradition</h2>
       <p>
         Norton Commander was so widely cloned that the clones became a genre,
-        later dubbed the <strong>orthodox file managers</strong> - a term
+        later dubbed the <strong>orthodox file managers</strong>{" "}- a term
         popularized by Nikolai Bezroukov&apos;s long-running essay on the
         subject, and one of the four archetypes we mapped in{" "}
         <Link href="/blog/file-manager-archetypes">
@@ -70,13 +70,13 @@ export default function DualPaneFileManagers() {
       </p>
       <ul>
         <li>
-          <strong>Midnight Commander</strong> (1994) - Miguel de Icaza&apos;s
+          <strong>Midnight Commander</strong>{" "}(1994) - Miguel de Icaza&apos;s
           faithful Unix clone, still shipped in essentially every Linux
           distribution&apos;s package repository, still the fastest way to
           untangle files over SSH.
         </li>
         <li>
-          <strong>Total Commander</strong> (1993, originally Windows
+          <strong>Total Commander</strong>{" "}(1993, originally Windows
           Commander) - Christian Ghisler&apos;s shareware juggernaut, still
           actively developed after three decades and still many Windows power
           users&apos; first install on a new machine.
@@ -212,7 +212,7 @@ export default function DualPaneFileManagers() {
 
       <div className="callout">
         <p>
-          <strong>TL;DR</strong> - Norton Commander&apos;s 1986 two-panel
+          <strong>TL;DR</strong>{" "}- Norton Commander&apos;s 1986 two-panel
           layout survives because copy, move, compare, and sync are
           source-to-destination operations, and two panes put both ends of
           the operation on screen with single-keystroke commands and no

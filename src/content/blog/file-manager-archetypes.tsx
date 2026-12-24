@@ -19,7 +19,7 @@ export default function FileManagerArchetypes() {
 
       <h2>1. The orthodox manager: two panes and a row of F-keys</h2>
       <p>
-        <strong>Origin.</strong> Norton Commander, written by John Socha and
+        <strong>Origin.</strong>{" "}Norton Commander, written by John Socha and
         released by Peter Norton Computing in 1986, defined this archetype so
         completely that its descendants are simply called
         &quot;commanders.&quot; The design: two directory listings side by
@@ -32,7 +32,7 @@ export default function FileManagerArchetypes() {
       </p>
       <p>
         <strong>Mental model.</strong> File management is a{" "}
-        <em>transfer operation</em> between a source and a destination. The
+        <em>transfer operation</em>{" "}between a source and a destination. The
         interface&apos;s job is to keep both endpoints visible and make the
         verb a single keystroke: copy <em>from here, to there</em>, no
         dialog, no dragging, no ambiguity.
@@ -56,13 +56,13 @@ export default function FileManagerArchetypes() {
 
       <h2>2. The navigational browser: one window you steer</h2>
       <p>
-        <strong>Origin.</strong> Windows 3.0&apos;s File Manager sketched it
+        <strong>Origin.</strong>{" "}Windows 3.0&apos;s File Manager sketched it
         in 1990 - tree on the left, contents on the right - but Windows
         95&apos;s <strong>Explorer</strong> perfected it and named its soul:
         you <em>browse</em> the file system the way you browse the web, with
         an address, a Back button, and history. When Mac OS X shipped in
         2001, the new Finder had adopted the same shape, and today the
-        archetype simply <em>is</em> the default: Explorer, Finder,
+        archetype simply <em>is</em>{" "}the default: Explorer, Finder,
         GNOME&apos;s Files, KDE&apos;s Dolphin, and virtually every
         &quot;normal&quot; file window on any desktop.
       </p>
@@ -89,7 +89,7 @@ export default function FileManagerArchetypes() {
       <p>
         <strong>Origin.</strong> The original 1984 Macintosh Finder, by Bruce
         Horn and Steve Capps. Its rule was strict: each folder opens in
-        exactly <em>one</em> window, and that window remembers everything - 
+        exactly <em>one</em>{" "}window, and that window remembers everything - 
         position on screen, size, view style, even where you left each icon.
         Open the same folder next year and it appears exactly where it
         always does. OS/2&apos;s Workplace Shell (1992) was militantly
@@ -105,7 +105,7 @@ export default function FileManagerArchetypes() {
         uses it at all.
       </p>
       <p>
-        <strong>Why it died.</strong> Scale. Spatial integrity means a deep
+        <strong>Why it died.</strong>{" "}Scale. Spatial integrity means a deep
         dive through six nested folders leaves six windows on screen; a
         thousand-folder project makes position-memory meaningless because no
         position was ever deliberate. As disks exploded in the late 1990s,
@@ -122,7 +122,7 @@ export default function FileManagerArchetypes() {
 
       <h2>4. Miller columns: the hierarchy laid flat</h2>
       <p>
-        <strong>Origin.</strong> Cascading multi-column browsing is usually
+        <strong>Origin.</strong>{" "}Cascading multi-column browsing is usually
         credited to Mark S. Miller&apos;s work at Yale around 1980, but it
         reached real users through NeXTSTEP&apos;s file browser in 1989:
         each column shows one level of the hierarchy, selecting an item

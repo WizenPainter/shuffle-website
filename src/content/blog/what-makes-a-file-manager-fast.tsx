@@ -31,7 +31,7 @@ export default function WhatMakesAFileManagerFast() {
       <p>
         Discrete actions get a little more slack. Research on input latency
         going back to Card and Miller&apos;s work in the 1980s converges on
-        roughly <strong>100&nbsp;ms</strong> as the threshold below which a
+        roughly <strong>100&nbsp;ms</strong>{" "}as the threshold below which a
         response feels instantaneous - the keystroke-to-paint budget. But
         100&nbsp;ms is a ceiling, not a target: typists can distinguish
         editor latencies well below it, which is why fast editors chase
@@ -48,7 +48,7 @@ export default function WhatMakesAFileManagerFast() {
         frame that waits for the next display refresh. Miss the refresh by
         a microsecond and the frame waits a full extra cycle - latency
         quantizes. That is why performance work on interactive software
-        obsesses over the <em>worst</em> frame, not the average one: an app
+        obsesses over the <em>worst</em>{" "}frame, not the average one: an app
         that renders in 2&nbsp;ms usually but 40&nbsp;ms occasionally feels
         worse than one that takes a steady 8.
       </p>
@@ -63,7 +63,7 @@ export default function WhatMakesAFileManagerFast() {
       </p>
       <ul>
         <li>
-          <strong>One UI node per file.</strong> Whether it&apos;s DOM
+          <strong>One UI node per file.</strong>{" "}Whether it&apos;s DOM
           elements in an Electron app or views in a native one, 100,000
           nodes means 100,000 objects to allocate, measure, lay out, and
           keep in memory. Layout cost scales with node count, so the price
@@ -98,7 +98,7 @@ export default function WhatMakesAFileManagerFast() {
       <p>
         The first fix attacks node count. A 300-pixel-tall viewport over
         28-pixel rows can display about eleven rows - so render about
-        eleven rows. A <strong>virtualized</strong> (or
+        eleven rows. A <strong>virtualized</strong>{" "}(or
         &quot;windowed&quot;) list keeps the full item array in memory as
         cheap data, renders only the slice that intersects the viewport
         plus a few <em>overscan</em> rows on either side, and positions
@@ -127,7 +127,7 @@ export default function WhatMakesAFileManagerFast() {
         uniform-row file listings are easier to make fast than
         variable-height feeds. Overscan (rendering a few extra rows beyond
         each edge) hides the seam during fast flicks. And selection, focus,
-        and keyboard navigation must live in the <em>data</em> layer, not
+        and keyboard navigation must live in the <em>data</em>{" "}layer, not
         the widgets - the row object for a selected file may not exist at
         all while it is scrolled offscreen, so any state stored on widgets
         evaporates. Get that separation right and virtualization is nearly
@@ -272,7 +272,7 @@ export default function WhatMakesAFileManagerFast() {
 
       <div className="callout">
         <p>
-          <strong>TL;DR</strong> - speed is a budget: 8-16&nbsp;ms per frame,
+          <strong>TL;DR</strong>{" "}- speed is a budget: 8-16&nbsp;ms per frame,
           ~100&nbsp;ms per action. Naive designs die on 100k UI nodes,
           synchronous <code>stat()</code> calls, and UI-thread thumbnails.
           The fast ones all do four things: render only visible rows, keep

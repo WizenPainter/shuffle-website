@@ -7,7 +7,7 @@ export default function HistoryOfTheFileManager() {
       <p>
         Every computer you have ever used has needed an answer to the same
         question: <em>how does a person find, move, copy, and delete their
-        files?</em> The answers have ranged from typed incantations on a
+        files?</em>{" "}The answers have ranged from typed incantations on a
         teletype to icons you drag with a fingertip, and the history of those
         answers is quietly one of the best lenses on the history of computing
         itself. Each era&apos;s file manager encodes what its designers
@@ -22,7 +22,7 @@ export default function HistoryOfTheFileManager() {
       <h2>Act I: the command line was the file manager</h2>
       <p>
         For the first decades of computing there was no &quot;file
-        manager&quot; as a category, because managing files <em>was</em> what
+        manager&quot; as a category, because managing files <em>was</em>{" "}what
         the operating system&apos;s interface did. When Unix appeared at Bell
         Labs in 1971, its First Edition manual already documented the verbs
         programmers still type today: <code>ls</code> to list, <code>cp</code>{" "}
@@ -35,7 +35,7 @@ export default function HistoryOfTheFileManager() {
         The microcomputer world inherited a similar model by a different
         route. Gary Kildall&apos;s CP/M, written in the mid-1970s, gave early
         personal computers a <code>DIR</code> command and copied files with{" "}
-        <code>PIP</code> - the Peripheral Interchange Program, a name and tool
+        <code>PIP</code>{" "}- the Peripheral Interchange Program, a name and tool
         borrowed from DEC&apos;s minicomputer operating systems, complete with
         its backwards-feeling <em>destination-first</em> syntax. When IBM
         needed an operating system for the PC in 1981, Microsoft supplied
@@ -84,7 +84,7 @@ export default function HistoryOfTheFileManager() {
       <p>
         The tool that actually beat it arrived in May 1986.{" "}
         <strong>Norton Commander</strong>, written by John Socha and published
-        by Peter Norton Computing, put <em>two</em> directory listings side by
+        by Peter Norton Computing, put <em>two</em>{" "}directory listings side by
         side - source and destination - and bound every common operation to a
         function key along the bottom of the screen: F5 to copy, F6 to move,
         F8 to delete. No mode switches, no retyping paths, no ambiguity about
@@ -121,7 +121,7 @@ export default function HistoryOfTheFileManager() {
         <strong>spatial model</strong>: every folder opened as one and only
         one window, and that window permanently remembered its position, its
         size, and where you had placed each icon inside it. Files were not
-        entries in a listing; they were <em>things</em> with locations, and
+        entries in a listing; they were <em>things</em>{" "}with locations, and
         your spatial memory did the indexing. For hierarchies of 1984 - a few
         hundred files on a 400&nbsp;KB floppy - it was a genuinely brilliant
         fit.
@@ -175,7 +175,7 @@ export default function HistoryOfTheFileManager() {
         file things in folders and remember where - was buckling. The
         mid-2000s made search the escape hatch. Gmail launched in 2004 with
         the explicit pitch that you should <em>search, not sort</em>. Apple
-        shipped <strong>Spotlight</strong> in Mac OS X 10.4 Tiger in 2005:
+        shipped <strong>Spotlight</strong>{" "}in Mac OS X 10.4 Tiger in 2005:
         every file&apos;s name, metadata, and contents indexed continuously,
         any file summonable by typing a few characters. Microsoft chased the
         same dream more ambitiously and publicly failed - WinFS, the
