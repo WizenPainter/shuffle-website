@@ -16,10 +16,19 @@ export type BlogPost = {
 /** Newest first. Each slug must have a matching component in src/content/blog. */
 export const posts: BlogPost[] = [
   {
-    slug: "best-finder-alternatives-macos",
-    title: "The best Finder alternatives for macOS in 2026, compared",
+    slug: "file-explorer-for-mac",
+    title: "File Explorer for Mac: a guide for Windows switchers",
     description:
-      "Shuffle, Path Finder, ForkLift, Marta, QSpace, Nimble Commander and Commander One compared on speed, price, dual panes, and power features.",
+      "The macOS file explorer is Finder. How to cut and paste, type a path, open with the keyboard, and get a folder tree or split view on a Mac.",
+    date: "2026-12-23",
+    readingTime: "7 min read",
+    tags: ["macOS", "Guides"],
+  },
+  {
+    slug: "best-finder-alternatives-macos",
+    title: "The best macOS Finder alternatives in 2026, free and paid",
+    description:
+      "Shuffle and Strata Files are free and open source, ForkLift suits servers, Path Finder has the most tools. Ten apps compared on price and license.",
     date: "2026-07-14",
     updated: "2026-12-23",
     readingTime: "11 min read",

@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import FileExplorerForMac from "./file-explorer-for-mac";
 import BestFinderAlternativesMacos from "./best-finder-alternatives-macos";
 import WhyIsFinderSlow from "./why-is-finder-slow";
 import WhatMakesAFileManagerFast from "./what-makes-a-file-manager-fast";
@@ -13,6 +14,7 @@ import BuildingShuffleRustGpui from "./building-shuffle-rust-gpui";
 
 /** slug → article body component (see src/lib/blog.ts for post metadata). */
 export const postComponents: Record<string, ComponentType> = {
+  "file-explorer-for-mac": FileExplorerForMac,
   "best-finder-alternatives-macos": BestFinderAlternativesMacos,
   "why-is-finder-slow": WhyIsFinderSlow,
   "what-makes-a-file-manager-fast": WhatMakesAFileManagerFast,

@@ -109,14 +109,14 @@ export const comparisons: Comparison[] = [
     intro:
       "Path Finder is one of the oldest and most feature-packed Finder replacements for the Mac. Shuffle is a newer, free and open source take that focuses on speed and a clean core rather than covering every possible feature.",
     quickAnswer:
-      "Shuffle is a free, open source alternative to the paid Path Finder. Choose Shuffle if you want a fast, modern, GPU-rendered file manager with dual panes, tabs, and a command palette at no cost; choose Path Finder if you need its deep, mature toolbox like the drop stack, modules, and built-in terminal and don't mind paying a one-time license.",
+      "Shuffle is a free, open source alternative to the paid Path Finder. Choose Shuffle if you want a fast, modern, GPU-rendered file manager with dual panes, tabs, and a command palette at no cost; choose Path Finder if you need its deep, mature toolbox like the drop stack, modules, and built-in terminal and don't mind paying, either by subscription or with a one-time license.",
     bestFor: {
       shuffle:
         "People who want a fast, modern, free file manager and value speed and keyboard flow over an exhaustive feature list.",
       them: "Users who want a deep, mature toolbox (dual browsers, drop stack, modules) and don't mind paying.",
     },
     rows: [
-      { feature: "Price", shuffle: "Free", them: "Paid (one-time license)" },
+      { feature: "Price", shuffle: "Free", them: "Paid ($29.95/year, or one-time from $32.95)" },
       { feature: "Open source", shuffle: true, them: false },
       { feature: "GPU-rendered (Metal)", shuffle: true, them: false },
       { feature: "Built with", shuffle: "Rust + GPUI", them: "Objective-C / Cocoa" },
@@ -144,7 +144,7 @@ export const comparisons: Comparison[] = [
         a: "Path Finder has years of accumulated features like the drop stack, modules, and a built-in terminal panel. Shuffle deliberately keeps a smaller, faster core and adds a command palette and GPU rendering instead.",
       },
     ],
-    updated: UPDATED,
+    updated: "2026-12-23",
   },
   {
     slug: "forklift",

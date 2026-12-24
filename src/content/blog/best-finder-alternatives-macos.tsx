@@ -4,389 +4,434 @@ export default function BestFinderAlternativesMacos() {
   return (
     <>
       <p>
-        Nobody goes looking for a Finder replacement out of curiosity. Something
-        pushes you: a beachball in a 40,000-file directory, the fifth time you
-        arranged two windows side by side to copy files, the realization that
-        there is still no built-in way to see two folders at once in a single
-        window. Finder is a fine default - deeply integrated, familiar,
-        free - but it is built for casual use, and{" "}
-        <Link href="/blog/why-is-finder-slow">
-          its slowness in big folders is structural
-        </Link>
-        , not a settings problem. The good news is that the macOS
-        file-manager scene in 2026 is the healthiest it has been in a decade.
-        Here are the seven alternatives worth your time, compared honestly - 
-        including where each one falls short.
+        <strong>The short answer:</strong>{" "}if you want a macOS Finder
+        alternative that is free and open source, look at{" "}
+        <Link href="/">Shuffle</Link>{" "}(macOS 12 or later, Apple Silicon and
+        Intel) or Strata Files (macOS 26 on Apple Silicon only). If you work
+        with remote servers all day, ForkLift 4 is $19.95 once. If you want
+        the longest feature list, that is Path Finder, from $29.95 a year or
+        $32.95 once. If you only open a few folders a week, keep Finder.
+      </p>
+      <p>
+        One thing to know before you read on: Shuffle is our app, so weigh
+        what we say about it accordingly. This is a comparison of published
+        facts, not a lab test. We checked every price, license, version and
+        system requirement below on the developer&apos;s own site,
+        repository or App Store page on December 23, 2026, and we say where
+        something could not be confirmed.
       </p>
 
       <h2>What actually matters</h2>
       <p>
-        Before the head-to-head, it is worth being explicit about the axes
-        people actually choose on, because reviews tend to drown them in
-        feature checklists:
+        Finder is a fine default - deeply integrated, familiar, free. People
+        usually go looking for a replacement because of one of these:
       </p>
       <ul>
         <li>
-          <strong>Speed in large directories.</strong> Any app is fast in a
+          <strong>Speed in large directories.</strong>{" "}Any app is fast in a
           folder of 50 files. The differences show up at 10,000+, on network
-          shares, and while thumbnails generate.{" "}
+          shares, and while thumbnails generate. We wrote separately about{" "}
+          <Link href="/blog/why-is-finder-slow">why Finder slows down</Link>{" "}
+          and{" "}
           <Link href="/blog/what-makes-a-file-manager-fast">
-            The engineering behind that
-          </Link>{" "}
-          varies enormously between these apps.
+            what makes a file manager fast
+          </Link>
+          .
         </li>
         <li>
-          <strong>Dual-pane and keyboard workflow.</strong> If you copy and
-          move files all day, two panes with single-key operations beat any
-          amount of drag-and-drop polish.
+          <strong>Two folders in one window.</strong>{" "}Finder has tabs but no{" "}
+          <Link href="/blog/dual-pane-file-managers">dual-pane view</Link>.
+          Every alternative on this page has one.
         </li>
         <li>
-          <strong>Remote and cloud support.</strong> SFTP, S3, WebDAV, and
-          mounted cloud drives are table stakes for some users and dead
-          weight for others.
+          <strong>Remote and cloud storage.</strong>{" "}SFTP, S3 and WebDAV are
+          essential for some people and dead weight for others.
         </li>
         <li>
-          <strong>Licensing and longevity.</strong> Subscription vs.
-          one-time vs. free, and - just as important - whether the project
-          looks alive. A file manager becomes muscle memory; abandonment
-          hurts.
+          <strong>License and upkeep.</strong>{" "}Subscription, one-time or
+          free - and whether anyone is still working on it. That last one
+          changed for a well-known app here this year.
         </li>
       </ul>
 
-      <h2>The field at a glance</h2>
+      <h2>macOS Finder alternatives at a glance</h2>
       <div className="table-scroll">
         <table>
           <thead>
             <tr>
               <th>App</th>
-              <th>Price / license</th>
-              <th>UI style</th>
-              <th>Dual pane?</th>
-              <th>Standout feature</th>
+              <th>Price</th>
+              <th>Open source?</th>
+              <th>Needs</th>
               <th>Best for</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>
-                <strong>Shuffle</strong>
+                <strong>Shuffle</strong>{" "}(ours)
               </td>
-              <td>Free, MIT open source</td>
-              <td>GPU-rendered, keyboard-first</td>
-              <td>Yes (split via tab drag)</td>
-              <td>Millisecond fuzzy command palette</td>
-              <td>Developers and keyboard users</td>
+              <td>Free</td>
+              <td>Yes, MIT</td>
+              <td>macOS 12+</td>
+              <td>Big folders, keyboard use, SFTP</td>
             </tr>
             <tr>
               <td>
-                <strong>Path Finder</strong>
+                <strong>Strata Files</strong>
               </td>
-              <td>Subscription, about $30/year</td>
-              <td>Feature-dense browser</td>
-              <td>Yes</td>
-              <td>Sheer breadth of built-in tools</td>
-              <td>Power users who want everything</td>
+              <td>Free</td>
+              <td>Yes, MIT</td>
+              <td>macOS 26+, Apple Silicon</td>
+              <td>Search, disk usage, S3 on a new Mac</td>
             </tr>
             <tr>
               <td>
-                <strong>ForkLift 4</strong>
+                <strong>Double Commander</strong>
               </td>
-              <td>One-time, about $20 (1 yr updates)</td>
-              <td>Polished native Mac</td>
-              <td>Yes</td>
-              <td>Remote connections and folder sync</td>
-              <td>Transfer-heavy workflows</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>Marta</strong>
-              </td>
-              <td>Free while in beta (paid at 1.0)</td>
-              <td>Minimal, config-file driven</td>
-              <td>Yes</td>
-              <td>Text-based configuration and plugins</td>
-              <td>Vim-minded minimalists</td>
+              <td>Free</td>
+              <td>Yes, GPL-2.0</td>
+              <td>Apple Silicon or Intel</td>
+              <td>The same app on Windows, Linux and Mac</td>
             </tr>
             <tr>
               <td>
                 <strong>Nimble Commander</strong>
               </td>
-              <td>Free, open source</td>
-              <td>Classic orthodox two-panel</td>
-              <td>Yes</td>
-              <td>Raw speed and archive browsing</td>
-              <td>Norton/Total Commander veterans</td>
+              <td>Free</td>
+              <td>Yes, GPL-3.0</td>
+              <td>macOS 12+</td>
+              <td>Classic two-panel use; no longer maintained</td>
             </tr>
             <tr>
               <td>
-                <strong>QSpace Pro</strong>
+                <strong>Cmdr</strong>
               </td>
-              <td>One-time, about $13 on the App Store</td>
-              <td>Finder-like, multi-pane grid</td>
-              <td>Yes (up to four panes)</td>
-              <td>Flexible pane layouts + remote drives</td>
-              <td>Finder fans who want more panes</td>
+              <td>Free for personal use; $59 once for work</td>
+              <td>No, source-available</td>
+              <td>macOS 12+</td>
+              <td>Total Commander habits, modern look</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Marta</strong>
+              </td>
+              <td>Free while in beta</td>
+              <td>No</td>
+              <td>Not stated on its site</td>
+              <td>Text-file configuration, Lua plugins</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>ForkLift 4</strong>
+              </td>
+              <td>From $19.95 once</td>
+              <td>No</td>
+              <td>macOS 14.6+</td>
+              <td>Servers, S3 and folder sync</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Path Finder</strong>
+              </td>
+              <td>$29.95 a year, or from $32.95 once</td>
+              <td>No</td>
+              <td>macOS 13+</td>
+              <td>The most built-in tools</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>QSpace</strong>
+              </td>
+              <td>From $12.99 once</td>
+              <td>No</td>
+              <td>macOS 10.15+</td>
+              <td>More than two panes</td>
             </tr>
             <tr>
               <td>
                 <strong>Commander One</strong>
               </td>
-              <td>Freemium; PRO pack about $30</td>
-              <td>Classic two-panel</td>
-              <td>Yes</td>
-              <td>Mounting cloud storage as drives (PRO)</td>
-              <td>Mixed local + cloud storage</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>Finder</strong>
-              </td>
-              <td>Free, built in</td>
-              <td>Spatial browser</td>
+              <td>Free; PRO Pack $29.99</td>
               <td>No</td>
-              <td>Deepest OS integration</td>
-              <td>Casual, everyday use</td>
+              <td>macOS 10.13+</td>
+              <td>Cloud storage and phones as drives</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        Prices are the developers&apos; listed rates at the time of writing and
-        do change with sales and licensing-model shifts - check the linked
-        vendors before buying.
+        Prices are US dollars before tax, as listed on December 23, 2026.
+        They change, so check the developer&apos;s page before you buy.
       </p>
 
-      <h2>Shuffle</h2>
+      <h2>Free and open source Finder alternatives</h2>
       <p>
-        <Link href="/">Shuffle</Link> is the newest entrant on this list: a
-        free, MIT-licensed file manager written in Rust on GPUI, the
-        GPU-accelerated UI framework behind the Zed editor. The pitch is
-        simple - a file manager that renders like a game engine and navigates
-        like an editor. Directory listings stay instant at sizes that make
-        Finder stutter, the fuzzy command palette (<code>⌘P</code>) jumps
-        anywhere in milliseconds, and <code>/</code> filters the current
-        directory in place as you type. Dual panes are created by dragging a
-        tab to the window edge; each pane keeps its own tabs, history, and
-        filter. Space opens Quick Look, and <code>⇧Space</code> a preview pane
-        for code, Markdown, CSV, PDFs, video and archives;{" "}
-        <code>⌘Z</code> undoes moves, copies, renames and trash; and there is built-in SFTP, cloud-drive sync controls, a
-        terminal mode, and theming that goes well beyond an accent color. We
-        wrote about{" "}
-        <Link href="/blog/building-shuffle-rust-gpui">
-          how it is built
-        </Link>{" "}
-        separately.
-      </p>
-      <p>
-        The honest caveats: Shuffle is young. It does not yet match the
-        two-decade feature accretion of Path Finder, and while it has
-        built-in SFTP and can mount WebDAV shares, it does not cover
-        ForkLift&apos;s S3 support or folder sync. Some edge cases are still
-        being sanded down, and it is macOS-only (12+), shipped as a universal build for Apple Silicon and
-        Intel. If you want a batteries-included
-        veteran, look below - if you want the fastest thing on this list and
-        are happy filing an issue when you hit a gap, this is it.
+        &quot;Free&quot; and &quot;open source&quot; are not the same thing.
+        The four apps in this section publish their full code under an open
+        source license, so someone else can carry on if the author stops.
+        Two more are free with conditions, and we list them after.
       </p>
 
-      <h2>Path Finder</h2>
+      <h3>Shuffle</h3>
       <p>
-        Cocoatech&apos;s Path Finder has been the &quot;Finder, but
-        more&quot; option since 2001, and no other app on this list comes
-        close to its feature count: dual panes, a drop stack for staging
-        files, folder comparison and sync, batch renaming, an integrated
-        terminal, hex and text editors, ACL permission editing, and modules
-        you can arrange like a workbench. If a file-management feature
-        exists, Path Finder probably has it somewhere.
+        <Link href="/">Shuffle</Link>{" "}is our file manager: free,
+        MIT-licensed, written in Rust and drawn on the GPU with Metal. The
+        list only renders the rows you can see, so a folder of 100,000 files
+        scrolls like a small one. <code>⌘P</code>{" "}opens a fuzzy search over
+        your home folder, <code>/</code>{" "}filters the current folder, and
+        dragging a tab to the window edge splits the window into two panes.
+        Space opens Quick Look, <code>⌘Z</code>{" "}undoes moves, copies, renames
+        and trash, and SFTP runs on a built-in SSH engine that reads your
+        existing SSH config. We wrote about{" "}
+        <Link href="/blog/building-shuffle-rust-gpui">how it is built</Link>{" "}
+        separately, and there is a full{" "}
+        <Link href="/vs/finder">Shuffle vs Finder comparison</Link>.
       </p>
       <p>
-        The weaknesses follow from the strengths. All that surface area makes
-        it the heaviest app here - the UI can feel busy, and it has never
-        been the snappy option. The move to subscription pricing (about $30 a
-        year, with longer standalone terms offered) remains unpopular with
-        long-time users who bought perpetual licenses in the past. It is the
-        right choice if you will actually use the breadth; it is overkill if
-        you mainly want speed and two panes.
-      </p>
-
-      <h2>ForkLift 4</h2>
-      <p>
-        BinaryNights&apos; ForkLift is the most polished native-Mac experience
-        in this roundup - the app you show someone who thinks third-party
-        file managers must look clunky. Its core strength is transfers: SFTP,
-        FTP, WebDAV, S3-compatible storage, and cloud services all mount into
-        the same dual-pane UI as local disks, with reliable folder syncing,
-        multi-rename, and an editor round-trip for remote files. Licensing is
-        a fair middle ground: a one-time purchase (about $20 single-user)
-        includes a year of updates, and the versions you received keep
-        working forever.
-      </p>
-      <p>
-        Weaknesses: it is proprietary, the keyboard story is thinner than the
-        orthodox managers&apos; - ForkLift is happiest with a mouse in
-        hand - and if you never touch remote servers you are paying for its
-        best feature without using it. For anyone who lives half their day in
-        SFTP sessions, though, it is arguably the safest purchase on this
-        page.
+        The limits: it is young - version 0.5.10, with its first public
+        releases in July 2026 - and still changing quickly. It has no S3
+        client, no folder sync or folder comparison, and its interface is
+        only in English. A single click opens a folder by default, which
+        surprises people coming from Finder until they change it in
+        Settings. If you need any of those today, one of the apps below fits
+        better.
       </p>
 
-      <h2>Marta</h2>
+      <h3>Strata Files</h3>
       <p>
-        Marta is a labor of love: a free, native Swift dual-pane manager
-        configured entirely through a text file, with a lean plugin API and
-        an almost editor-like devotion to the keyboard. It starts instantly,
-        stays out of your way, and its look-and-feel can be reshaped more
-        deeply than almost anything else here. People who like Marta{" "}
-        <em>really</em> like Marta.
-      </p>
-      <p>
-        The risks are structural rather than functional. It is free but not
-        open source, it has been in beta for years with long quiet stretches
-        between releases (development resumed in 2024 after one such gap),
-        and the developer has said it will become a paid product at 1.0. A
-        closed-source app with a single maintainer and an uncertain release
-        cadence is a real dependency to take on for something as central as
-        your file manager. As a philosophy, though - minimal, fast,
-        keyboard-first, text-configured - it clearly works, and it shaped
-        our thinking when designing Shuffle.
+        <a
+          href="https://github.com/cristipufu/strata-files"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Strata Files
+        </a>{" "}
+        is the newest app here: its repository dates from October 2026, and
+        version 0.9.1 came out on December 19. It is MIT-licensed and signed
+        and notarized by Apple. It covers several things Shuffle does not:
+        S3, Azure and Google Cloud storage, comparing and syncing two
+        folders, a disk usage map, and Finder tags in search. The catch is
+        the requirement: an Apple Silicon Mac running macOS 26 or later. On
+        an Intel Mac or an older system it is not an option.
       </p>
 
-      <h2>Nimble Commander</h2>
+      <h3>Double Commander</h3>
       <p>
-        Nimble Commander is the purest{" "}
-        <Link href="/blog/dual-pane-file-managers">orthodox file manager</Link>{" "}
-        on macOS: two panels, a function-key bar, and the muscle memory of
-        Norton and Total Commander transplanted onto a native Mac app. It
-        launches near-instantly, handles enormous directories without
-        complaint, browses inside archives (zip, 7z, rar, tar, iso, and
-        more) as if they were folders, does regex batch renaming, and speaks
-        SFTP, FTP, and WebDAV. Once shareware, it is now completely free and
-        open source, with the code on GitHub.
-      </p>
-      <p>
-        Its weakness is the flip side of its identity: the aesthetic and
-        interaction model are consciously retro. If you never used a
-        Commander-style manager, the F-key-driven interface has a learning
-        curve, and the UI, while native, will not win design awards. For
-        ex-Windows power users who miss Total Commander, nothing else on
-        macOS comes closer - and the price is unbeatable.
-      </p>
-
-      <h2>QSpace Pro</h2>
-      <p>
-        QSpace takes a different angle: instead of committing to the orthodox
-        two-panel look, it keeps a Finder-like appearance and lets you split
-        the window into flexible layouts of up to four panes, each with its
-        own tabs. It connects to SFTP, FTP, WebDAV, S3, and several cloud
-        services, supports dragging between any panes, and is sold as an
-        inexpensive one-time purchase - about $13 on the Mac App Store, with
-        Pro features unlocked via a small in-app purchase (a lifetime license
-        direct from the developer costs more).
-      </p>
-      <p>
-        Caveats: it is closed source from a small team, the sheer number of
-        toggles can make preferences feel like a maze, and its performance,
-        while good, is that of a conventional AppKit app rather than
-        something engineered for extreme directories. If you want Finder&apos;s
-        familiarity with real multi-pane power at an impulse-buy price, QSpace
-        is the easiest recommendation on this list.
+        <a
+          href="https://github.com/doublecmd/doublecmd"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Double Commander
+        </a>{" "}
+        is a two-panel manager in the Total Commander tradition, and it runs
+        on Windows, Linux and FreeBSD as well as macOS. It opens archives
+        like folders, has a multi-rename tool, tabs and a built-in viewer and
+        editor, and supports Total Commander plugins. It is actively
+        maintained: version 1.2.12 was released on December 12, 2026, with
+        builds for Apple Silicon and Intel. One warning: Homebrew disabled
+        its Double Commander package in September 2026 because the app fails
+        macOS&apos;s Gatekeeper check, so expect a security warning the first
+        time you open it.
       </p>
 
-      <h2>Commander One</h2>
+      <h3>Nimble Commander</h3>
       <p>
-        Eltima&apos;s Commander One is a classic two-panel manager with a
-        freemium split: the free tier covers dual-pane browsing, tabs, and
-        search, while the PRO pack (about $30) adds the interesting parts - 
-        FTP/SFTP/WebDAV, archive handling, a terminal, and its headline
-        trick, mounting Dropbox, Google Drive, OneDrive, S3, and even iOS or
-        Android devices as if they were local disks.
-      </p>
-      <p>
-        The free tier is a genuinely usable taste, but most of the reasons to
-        choose Commander One live behind the paywall, and at PRO pricing it
-        competes directly with ForkLift, which feels more refined, and
-        Nimble Commander, which is free. It earns its slot when cloud
-        mounting specifically is your main need.
+        <a
+          href="https://github.com/mikekazakov/nimble-commander"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Nimble Commander
+        </a>{" "}
+        is a native Mac take on the{" "}
+        <Link href="/blog/file-manager-archetypes">orthodox two-panel design</Link>
+        , with batch renaming, archive browsing, a built-in terminal, an
+        admin mode, and FTP, SFTP and WebDAV. An earlier version of this
+        article recommended it as the battle-tested free classic. That needs
+        a correction: on November 1, 2026 its author announced that the
+        project is{" "}
+        <a
+          href="https://github.com/mikekazakov/nimble-commander/discussions/756"
+          target="_blank"
+          rel="noreferrer"
+        >
+          no longer actively maintained
+        </a>
+        , and that version 1.9.0 is likely the last. You can still download
+        it, and several people have started forks, but do not count on fixes
+        for future macOS versions from the original project.
       </p>
 
-      <h2>Sticking with Finder</h2>
+      <h3>Free, but not open source: Cmdr and Marta</h3>
       <p>
-        A fair comparison has to include the default. Finder&apos;s
-        integration is something no third party can fully match: it is the
-        system-wide open/save dialog&apos;s sibling, the desktop, the target
-        of every &quot;Reveal in Finder&quot; button, and the only file
-        manager Apple&apos;s own features (iCloud state badges, Continuity,
-        Quick Actions) are guaranteed to serve first. If your file work is
-        occasional - downloads, documents, the odd USB stick - switching
-        buys you little, and tuning Finder&apos;s settings solves most
-        day-to-day sluggishness.
+        <a href="https://getcmdr.com/" target="_blank" rel="noreferrer">
+          Cmdr
+        </a>{" "}
+        is a two-pane, keyboard-driven manager written in Rust, aimed at
+        people who miss Total Commander. You can read its code, but the
+        license (BSL 1.1) is source-available rather than open source: free
+        for personal use, $59 once per person for work, including a year of
+        updates. Each release becomes AGPL after three years. It is still
+        labeled beta and gets frequent releases.
       </p>
       <p>
-        The case against it is equally clear: no dual pane, weak keyboard
-        operation, no batch rename worth the name, and{" "}
-        <Link href="/blog/what-makes-a-file-manager-fast">
-          an architecture that was never designed for huge directories
-        </Link>
-        . Every app above exists because some population of users hits those
-        walls daily.
+        <a href="https://marta.sh/" target="_blank" rel="noreferrer">
+          Marta
+        </a>{" "}
+        is a native Swift dual-pane manager configured through a text file,
+        with a Lua plugin API, an embedded terminal and support for editing
+        files inside nested archives. It is free, but not open source, and
+        its author has said it will ask for a paid license once it leaves
+        beta; current versions stay free to use. The latest release on its
+        changelog is 0.8.2, from July 2024. We compare it with our app in{" "}
+        <Link href="/vs/marta">Shuffle vs Marta</Link>.
+      </p>
+
+      <h2>Paid Finder replacements</h2>
+
+      <h3>ForkLift 4</h3>
+      <p>
+        <a href="https://binarynights.com/" target="_blank" rel="noreferrer">
+          ForkLift
+        </a>{" "}
+        is built around transfers. SFTP, FTP, WebDAV, S3 and cloud services
+        open in the same two panes as your local disks, and it adds folder
+        sync, multi-rename, archive browsing and Git status. A single-user
+        license costs $19.95 with one year of updates, or $34.95 with two.
+        When the updates end, the version you have keeps working. It needs
+        macOS 14.6 or later, and version 4.7.9 was released on December 16,
+        2026.
+      </p>
+      <p>
+        <strong>Looking for a free ForkLift alternative on macOS?</strong>{" "}It
+        depends on which part of ForkLift you use. For SFTP, Shuffle and
+        Strata Files both do it for free. For S3 or folder sync, Strata Files
+        has both, if your Mac can run it. If you need all of it on macOS 14
+        or 15, ForkLift is worth its price. Our{" "}
+        <Link href="/vs/forklift">Shuffle vs ForkLift</Link>{" "}page goes
+        through it feature by feature.
+      </p>
+
+      <h3>Path Finder</h3>
+      <p>
+        <a href="https://cocoatech.io/" target="_blank" rel="noreferrer">
+          Path Finder
+        </a>{" "}
+        comes from Cocoatech, which is marking 25 years of making Mac
+        software, and it shows in the feature list: dual panes, a Drop Stack for collecting files from
+        different folders, folder comparison and sync, batch rename, a
+        built-in terminal, a size browser and modules you can arrange around
+        the file list. You can buy it two ways. A subscription is $2.95 a
+        month or $29.95 a year. A one-time license is $32.95 with one year
+        of updates, $55.95 with two or $122.95 with five, and versions
+        released in that period keep working afterwards. There is a 30-day
+        trial, and it needs macOS 13 or later.
+      </p>
+      <p>
+        It is the right choice if you will use the breadth, and more app than
+        you need if you mainly want two panes and speed. See{" "}
+        <Link href="/vs/path-finder">Shuffle vs Path Finder</Link>.
+      </p>
+
+      <h3>QSpace</h3>
+      <p>
+        <a
+          href="https://qspace.awehunt.com/en-us/index.html"
+          target="_blank"
+          rel="noreferrer"
+        >
+          QSpace
+        </a>{" "}
+        keeps a Finder-like look and lets you split the window into 12 preset
+        layouts or your own. The address bar is editable, and there is a
+        Windows key-binding preset. It is a one-time purchase: $12.99 on the
+        Mac App Store, or $13.99 for QSpace Pro from the developer, which has
+        a 30-day trial. The developer&apos;s page marks both as sale prices,
+        down from $27.99 and $29.99. Connections to SFTP, S3 and cloud
+        services are a paid add-on, and an account works on two devices at a
+        time.
+      </p>
+
+      <h3>Commander One</h3>
+      <p>
+        <a href="https://commander-one.com/" target="_blank" rel="noreferrer">
+          Commander One
+        </a>{" "}
+        is a classic two-panel manager. The free version includes unlimited
+        tabs, ZIP support, a file viewer and search with regular expressions.
+        The PRO Pack adds FTP and SFTP, S3, Dropbox, Google Drive, OneDrive,
+        a terminal, and iPhone, Android and camera access. The PRO Pack is
+        $29.99 as an in-app purchase on the Mac App Store. The version sold
+        on the developer&apos;s own site is a separate product with a few
+        more features, and we could not confirm its current price. See{" "}
+        <Link href="/vs/commander-one">Shuffle vs Commander One</Link>.
+      </p>
+
+      <h2>Can you replace Finder completely?</h2>
+      <p>
+        Not entirely, and none of these apps asks you to. Finder keeps
+        running your desktop, and macOS keeps its own open and save dialogs.
+        What some apps can do is take over opening folders. Shuffle has an{" "}
+        <strong>Open folders in Shuffle</strong>{" "}setting, so running{" "}
+        <code>open .</code>{" "}in Terminal or opening a folder from another app
+        lands there instead. ForkLift can also be set as the default file
+        viewer. Turn it off and Finder takes over again, so there is little
+        risk in trying.
       </p>
 
       <h2>Which one should you pick?</h2>
       <ul>
         <li>
-          <strong>You want maximum speed, free, and open source:</strong>{" "}
-          <Link href="/">Shuffle</Link> - accepting that it is young - or
-          Nimble Commander if you prefer a battle-tested classic.
+          <strong>Free and open source, on almost any Mac:</strong>{" "}
+          <Link href="/">Shuffle</Link>, if you can live with a young app, or
+          Double Commander if you want a long-established one and don&apos;t
+          mind the security warning.
         </li>
         <li>
-          <strong>You work with remote servers all day:</strong> ForkLift 4,
-          with QSpace Pro as the budget pick.
+          <strong>Free and open source, on macOS 26 and Apple Silicon:</strong>{" "}
+          try Strata Files and Shuffle side by side. Both are free.
         </li>
         <li>
-          <strong>You want every feature ever conceived:</strong> Path
-          Finder, if the subscription does not bother you.
+          <strong>Remote servers all day:</strong>{" "}ForkLift 4.
         </li>
         <li>
-          <strong>You want minimal and keyboard-driven:</strong> Marta or
-          Shuffle, depending on how you feel about closed source and beta
-          status.
+          <strong>Every tool in one window:</strong>{" "}Path Finder.
         </li>
         <li>
-          <strong>You mainly need cloud storage mounted locally:</strong>{" "}
-          Commander One PRO.
+          <strong>Three or four folders at once:</strong>{" "}QSpace.
         </li>
         <li>
-          <strong>You open a file manager twice a week:</strong> keep Finder
-          and spend the money on lunch.
+          <strong>Cloud accounts and phones in a file manager:</strong>{" "}
+          Commander One with the PRO Pack.
+        </li>
+        <li>
+          <strong>You came from Windows:</strong>{" "}start with our{" "}
+          <Link href="/blog/file-explorer-for-mac">
+            guide to File Explorer on a Mac
+          </Link>
+          . A few Finder settings may be all you need.
+        </li>
+        <li>
+          <strong>You open a file manager twice a week:</strong>{" "}keep Finder.
         </li>
       </ul>
       <p>
-        Almost all of these have free versions or trials, and none locks your
-        files in - the switching cost is an afternoon of muscle memory. Try
-        two side by side on a real task (a big photo cull, a server deploy)
-        and the right answer usually becomes obvious within an hour.
-      </p>
-      <p>
-        One practical note on switching: you do not have to replace Finder
-        wholesale, and none of these apps asks you to. macOS has no supported
-        way to change the default file manager, so &quot;Reveal in
-        Finder&quot; buttons and desktop icons keep going to Finder
-        regardless. In practice that matters less than it sounds - every app
-        here can be bound to a global hotkey or launched at login, and most
-        offer a &quot;open current Finder window here&quot; command that
-        makes the handoff painless. Treat the alternative as your working
-        tool and Finder as the system plumbing it is, and the two coexist
-        without friction.
+        Every paid app here has a free version or a trial if you download it
+        from the developer, and none of them locks your files in. Pick two,
+        do the same real task in both, and you will know within an hour.
       </p>
 
       <div className="callout">
         <p>
-          <strong>TL;DR</strong> - ForkLift 4 is the polished all-rounder for
-          transfer-heavy work, Nimble Commander the free orthodox classic,
-          QSpace Pro the cheap Finder-plus, Path Finder the subscription
-          kitchen sink, Marta the minimalist beta, Commander One the cloud
-          mounter - and <Link href="/">Shuffle</Link> is the free, MIT-licensed,
-          GPU-rendered newcomer to pick if speed and keyboard-first navigation
-          matter most and you don&apos;t mind an app that is still growing.
+          <strong>TL;DR</strong>{" "}- for a free, open source macOS Finder
+          alternative, use <Link href="/">Shuffle</Link>{" "}(our app, macOS 12+)
+          or Strata Files (macOS 26, Apple Silicon). ForkLift 4 is the pick
+          for servers and sync, Path Finder for sheer breadth, QSpace for
+          extra panes, Commander One for cloud accounts and phones. Nimble
+          Commander still works but is no longer maintained, and Marta has
+          not had a release since July 2024.
         </p>
       </div>
     </>

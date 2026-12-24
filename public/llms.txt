@@ -80,7 +80,8 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 
 ## Articles (Shuffle blog)
 
-- The best Finder alternatives for macOS in 2026, compared: https://shuffleapp.co/blog/best-finder-alternatives-macos
+- File Explorer for Mac, a guide for Windows switchers: https://shuffleapp.co/blog/file-explorer-for-mac
+- The best macOS Finder alternatives in 2026, free and paid: https://shuffleapp.co/blog/best-finder-alternatives-macos
 - Why is Finder so slow? And what you can actually do about it: https://shuffleapp.co/blog/why-is-finder-slow
 - What makes a file manager fast?: https://shuffleapp.co/blog/what-makes-a-file-manager-fast
 - From DIRMAINT to Finder: a brief history of the file manager: https://shuffleapp.co/blog/history-of-the-file-manager

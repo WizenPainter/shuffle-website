@@ -147,6 +147,12 @@ export default async function BlogPostPage({
             </h1>
             <p className="mt-4 text-sm text-white/45">
               <time dateTime={post.date}>{formatDate(post.date)}</time> ·{" "}
+              {post.updated && (
+                <>
+                  updated{" "}
+                  <time dateTime={post.updated}>{formatDate(post.updated)}</time> ·{" "}
+                </>
+              )}
               {post.readingTime} · by {site.author}
             </p>
           </header>
