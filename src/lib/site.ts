@@ -198,7 +198,7 @@ export const features: Feature[] = [
     icon: "keyboard",
     title: "Keyboard-first, Finder-familiar",
     description:
-      "The shortcuts you already know, plus type-to-filter, ⇧-arrow selection and a searchable F1 reference. Every binding is yours to change.",
+      "The shortcuts you already know, plus type-to-filter, ⇧-arrow selection and a searchable F1 reference. Most shortcuts are yours to change.",
     shortcut: "F1",
   },
   {
@@ -271,7 +271,8 @@ export const moreFeatures: Feature[] = [
 
 export type Shortcut = { keys: string[]; action: string };
 
-/** Default bindings (all rebindable in Settings > Keybinds). */
+/** Default bindings (most are rebindable in Settings > Keybinds; Space, ⇧Space, Return, Esc and
+ * the arrow keys are fixed). */
 export const shortcuts: Shortcut[] = [
   { keys: ["⌘", "P"], action: "Command palette" },
   { keys: ["⌘", "F"], action: "Open / close Search" },

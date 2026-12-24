@@ -27,7 +27,7 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 - **Tabs:** Cmd+T, drag to reorder and between panes; the tab bar scrolls when tabs don't fit; tabs and split layout are restored on launch.
 - **Command palette (Cmd+P):** Millisecond fuzzy search over your home folder and cloud drives. Several words in any order, operators (!exclude, ^start, end$, kind/ext/size/date filters), highlighted matches, accent folding, and frecency ranking.
 - **Undoable, safe file operations:** Cmd+Z / Shift+Cmd+Z undo and redo move, copy, paste, duplicate, rename, trash, new folder and symlink. A taken name asks Replace / Keep Both / Skip, and replaced files go to the Trash. Copies run in the background with progress and cancel, and cross-drive moves verify files before deleting originals.
-- **Keyboard-first:** Finder's shortcut set (Cmd+C/X/V for files, Cmd+Delete to trash, Cmd+[ / Cmd+], Cmd+1-4 views, Shift+Cmd+G go to folder, Shift+Cmd+. hidden files), type-to-filter, Shift+arrow selection, and a searchable F1 shortcut reference. Every binding is remappable, with conflict warnings.
+- **Keyboard-first:** Finder's shortcut set (Cmd+C/X/V for files, Cmd+Delete to trash, Cmd+[ / Cmd+], Cmd+1-4 views, Shift+Cmd+G go to folder, Shift+Cmd+. hidden files), type-to-filter, Shift+arrow selection, and a searchable F1 shortcut reference. Most shortcuts are remappable, with conflict warnings; basic browsing keys such as Space, Shift+Space, Return and the arrow keys are fixed.
 - **SFTP:** Built-in SSH engine that reads ~/.ssh/config (aliases, keys, agents, ProxyJump) and keeps one connection per server. Saved servers and SSH config hosts in the sidebar, remote previews, editing remote files in place, and transfers with pause, resume and retry. WebDAV shares mount from Connect to Server.
 - **Cloud drives:** Dropbox, Google Drive, OneDrive and iCloud Drive appear automatically with sync badges, download-on-demand, Free Up Space and Sync Now.
 - **Finder-grade tools:** Get Info (Cmd+I), Share (AirDrop, Messages, Mail), batch rename (Shift+Cmd+R), compress, Make Symlink, Group by Kind, eject drives from the sidebar, real folder sizes.
@@ -38,7 +38,7 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 - **In-place filter (/ or just start typing):** Instantly narrow the current folder, typo tolerant.
 - **Deep theming:** Dozens of presets (Catppuccin, Dracula, Nord, Gruvbox, Solarized, Tokyo Night) plus per-color customization, applied live.
 
-## Keyboard shortcuts (defaults, all remappable)
+## Keyboard shortcuts (defaults; all remappable except Space and Shift+Space)
 
 - Cmd+P - Command palette / fuzzy find
 - Cmd+F - Open / close Search

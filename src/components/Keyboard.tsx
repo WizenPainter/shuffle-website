@@ -14,7 +14,7 @@ export default function Keyboard() {
           >
             Finder&apos;s shortcuts work the way your fingers expect - ⌘C/⌘V
             files, ⌘⌫ to trash, ⌘[ to go back. Start typing to filter, Space for
-            Quick Look, ⇧-arrows to select. Every binding can be remapped, and
+            Quick Look, ⇧-arrows to select. Most shortcuts can be remapped, and
             Settings warns you about conflicts.
           </SectionHeading>
           <p className="mt-6 text-sm text-white/45">
