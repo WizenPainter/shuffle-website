@@ -6,7 +6,7 @@
 
 - **Name:** Shuffle
 - **Category:** File manager / file explorer for macOS (Finder alternative)
-- **Latest version:** 0.5.5 (December 2026). Under active development, with releases every few weeks.
+- **Latest version:** 0.5.10 (December 2026). Under active development, with releases every few weeks.
 - **Price:** Free and open source (MIT license). A one-time purchase for extra power-user features may be added someday - if so, one payment only, no subscriptions.
 - **Platform:** macOS 12 or later. Universal binary: runs natively on Apple Silicon (M-series) and Intel Macs.
 - **Distribution:** Signed and notarized by Apple, self-updating from inside the app, with build-provenance attestations on every release. Also installable with Homebrew: `brew install --cask ConfusedG33K/tap/shuffle` (community tap).
@@ -22,13 +22,13 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 
 ## Features
 
-- **Preview pane (Space):** Code and text with syntax highlighting, rendered Markdown, CSV tables, folder contents, zip/tar archive listings, PDFs in one continuous scroll with zoom, video and audio playback, and QuickLook previews for images, Office and iWork files.
+- **Preview pane (Shift+Space):** Code and text with syntax highlighting, rendered Markdown, CSV tables, folder contents, zip/tar archive listings, PDFs in one continuous scroll with zoom, video and audio playback, and QuickLook previews for images, Office and iWork files. Space opens Quick Look, like Finder.
 - **Dual panes / split view:** Drag a tab to the edge to split the window into two panes, each with its own tabs, history, filter and column widths. Option+Tab switches panes; Copy to / Move to the other pane from the right-click menu.
-- **Tabs:** Cmd+T, drag to reorder and between panes; tabs and split layout are restored on launch.
+- **Tabs:** Cmd+T, drag to reorder and between panes; the tab bar scrolls when tabs don't fit; tabs and split layout are restored on launch.
 - **Command palette (Cmd+P):** Millisecond fuzzy search over your home folder and cloud drives. Several words in any order, operators (!exclude, ^start, end$, kind/ext/size/date filters), highlighted matches, accent folding, and frecency ranking.
-- **Undoable, safe file operations:** Cmd+Z / Shift+Cmd+Z undo and redo move, copy, paste, duplicate, rename, trash, new folder and symlink. Copies never overwrite anything, run in the background with progress and cancel, and cross-drive moves verify files before deleting originals.
+- **Undoable, safe file operations:** Cmd+Z / Shift+Cmd+Z undo and redo move, copy, paste, duplicate, rename, trash, new folder and symlink. A taken name asks Replace / Keep Both / Skip, and replaced files go to the Trash. Copies run in the background with progress and cancel, and cross-drive moves verify files before deleting originals.
 - **Keyboard-first:** Finder's shortcut set (Cmd+C/X/V for files, Cmd+Delete to trash, Cmd+[ / Cmd+], Cmd+1-4 views, Shift+Cmd+G go to folder, Shift+Cmd+. hidden files), type-to-filter, Shift+arrow selection, and a searchable F1 shortcut reference. Every binding is remappable, with conflict warnings.
-- **SFTP:** First-class SFTP connections with saved servers and remote previews in the sidebar.
+- **SFTP:** Built-in SSH engine that reads ~/.ssh/config (aliases, keys, agents, ProxyJump) and keeps one connection per server. Saved servers and SSH config hosts in the sidebar, remote previews, editing remote files in place, and transfers with pause, resume and retry. WebDAV shares mount from Connect to Server.
 - **Cloud drives:** Dropbox, Google Drive, OneDrive and iCloud Drive appear automatically with sync badges, download-on-demand, Free Up Space and Sync Now.
 - **Finder-grade tools:** Get Info (Cmd+I), Share (AirDrop, Messages, Mail), batch rename (Shift+Cmd+R), compress, Make Symlink, Group by Kind, eject drives from the sidebar, real folder sizes.
 - **Live refresh:** Folders load in the background and update instantly via macOS file events, including downloads still in progress.
@@ -41,7 +41,9 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 ## Keyboard shortcuts (defaults, all remappable)
 
 - Cmd+P - Command palette / fuzzy find
-- Space - Toggle preview pane
+- Cmd+F - Open / close Search
+- Space - Quick Look
+- Shift+Space - Toggle preview pane
 - / - Filter the current directory
 - Cmd+T - New tab
 - Option+Tab - Switch split pane
@@ -63,6 +65,11 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 
 ## Recent releases
 
+- 0.5.10 (Dec 2026): Space opens Quick Look and Shift+Space toggles the preview pane (the reverse of earlier versions); the sidebar lists your Finder Favorites; pasting to and from servers and phones fixed.
+- 0.5.9 (Dec 2026): Tabs that don't fit now scroll.
+- 0.5.8 (Dec 2026): Security fix - in every version before 0.5.8, a crafted file name could run commands when Make Alias, Set Tag or Set Desktop Picture was used on it, so update to 0.5.8 or later (https://github.com/WizenPainter/shuffle/security/advisories/GHSA-6963-x8wg-55jc). Also Android phones over USB, Replace / Keep Both / Skip, flat view.
+- 0.5.7 (Dec 2026): Built-in SSH engine for SFTP, transfer panel with pause, resume and retry.
+- 0.5.6 (Dec 2026): SSH config hosts in the sidebar, remote file editing, WebDAV, saved searches, folder tree, resizable sidebar.
 - 0.5.4-0.5.5 (Dec 2026): Open folders in Shuffle (default folder app), optional Return-to-open, cloud download reliability, portrait video previews.
 - 0.5.3 (Nov 2026): Group by Kind, Make Symlink, eject drives from the sidebar, optional double-click to open folders.
 - 0.5.1-0.5.2 (Oct 2026): File-operation safety fixes, bookmark reordering, Settings in a tab.

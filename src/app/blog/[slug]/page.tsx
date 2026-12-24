@@ -70,7 +70,7 @@ export default async function BlogPostPage({
         headline: post.title,
         description: post.description,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         inLanguage: "en",
         keywords: post.tags.join(", "),
         url: `${site.url}/blog/${post.slug}`,

@@ -12,7 +12,7 @@ export default function WhatsNew() {
     <section id="whats-new" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading eyebrow="What's new" title="Shipping every few weeks">
-          Eleven releases since August, most of them shaped by issues and pull
+          Sixteen releases since August, most of them shaped by issues and pull
           requests from the community. Here are the highlights.
         </SectionHeading>
 
@@ -79,6 +79,16 @@ export default function WhatsNew() {
                     </li>
                   ))}
                 </ul>
+                {r.link && (
+                  <a
+                    href={r.link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-block text-sm text-brand-300 underline-offset-4 hover:underline"
+                  >
+                    {r.link.label}
+                  </a>
+                )}
               </div>
             </li>
           ))}

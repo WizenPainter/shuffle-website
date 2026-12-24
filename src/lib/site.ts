@@ -31,7 +31,7 @@ export const site = {
   // Latest shipped version, used for structured data and static copy. The
   // download buttons read the live version from the GitHub API, so this only
   // needs bumping when the site content is refreshed for a new release.
-  version: "0.5.5",
+  version: "0.5.10",
   // Homebrew cask (community-maintained tap).
   brewCommand: "brew install --cask ConfusedG33K/tap/shuffle",
   price: 0,
@@ -84,7 +84,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Does Shuffle support SFTP and cloud drives?",
-    a: "Yes. Shuffle has first-class SFTP connections with saved servers and remote previews in the sidebar. Dropbox, Google Drive, OneDrive and iCloud Drive appear automatically with sync badges, download-on-demand, Free Up Space and Sync Now, and the command palette searches them too.",
+    a: "Yes. Shuffle has a built-in SSH engine for SFTP: it reads your ~/.ssh/config, keeps one connection per server, and shows saved servers in the sidebar with remote previews and pausable, resumable transfers. Dropbox, Google Drive, OneDrive and iCloud Drive appear automatically with sync badges, download-on-demand, Free Up Space and Sync Now, and the command palette searches them too.",
   },
   {
     q: "Is Shuffle open source?",
@@ -143,8 +143,8 @@ export const features: Feature[] = [
     icon: "preview",
     title: "A real preview pane",
     description:
-      "Press Space and see what's inside without opening anything - generated in-process, cached, and never stale.",
-    shortcut: "Space",
+      "Press ⇧Space and see what's inside without opening anything - generated in-process, cached, and never stale. Space opens Quick Look, like Finder.",
+    shortcut: "⇧Space",
     points: [
       "Code with syntax highlighting, rendered Markdown, CSV tables",
       "PDFs in one continuous scroll with zoom",
@@ -187,7 +187,7 @@ export const features: Feature[] = [
       "⌘Z reverses moves, copies, renames, trash, new folders and symlinks. Big copies run in the background with progress and cancel.",
     shortcut: "⌘Z",
     points: [
-      "Copies never overwrite anything",
+      "Name taken? Replace, Keep Both or Skip - replaced files go to the Trash",
       "Cross-drive moves verify before deleting originals",
       "Undo keeps copies you've edited since",
     ],
@@ -206,7 +206,7 @@ export const features: Feature[] = [
     icon: "cloud",
     title: "SFTP & cloud drives",
     description:
-      "Saved SFTP servers with remote previews. Dropbox, Google Drive, OneDrive and iCloud with sync badges, download-on-demand, Free Up Space and Sync Now.",
+      "A built-in SSH engine for SFTP: your ~/.ssh/config hosts, remote previews, transfers you can pause and resume. Dropbox, Google Drive, OneDrive and iCloud with sync badges, download-on-demand, Free Up Space and Sync Now.",
   },
 ];
 
@@ -216,7 +216,7 @@ export const moreFeatures: Feature[] = [
     key: "tabs",
     icon: "tabs",
     title: "Tabs that flow",
-    description: "Drag to reorder, drag between panes, restored on launch.",
+    description: "Drag to reorder, drag between panes, scroll when they don't fit, restored on launch.",
     shortcut: "⌘T",
   },
   {
@@ -274,7 +274,9 @@ export type Shortcut = { keys: string[]; action: string };
 /** Default bindings (all rebindable in Settings > Keybinds). */
 export const shortcuts: Shortcut[] = [
   { keys: ["⌘", "P"], action: "Command palette" },
-  { keys: ["Space"], action: "Toggle preview pane" },
+  { keys: ["⌘", "F"], action: "Open / close Search" },
+  { keys: ["Space"], action: "Quick Look" },
+  { keys: ["⇧", "Space"], action: "Toggle preview pane" },
   { keys: ["/"], action: "Filter this folder" },
   { keys: ["⌘", "T"], action: "New tab" },
   { keys: ["⌥", "Tab"], action: "Switch split pane" },

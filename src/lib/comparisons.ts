@@ -156,7 +156,7 @@ export const comparisons: Comparison[] = [
     intro:
       "ForkLift is a well-loved paid dual-pane file manager famous for its remote connections (SFTP, S3, WebDAV) and sync. Shuffle is a free, open source alternative focused on speed and a fast keyboard-driven core, with built-in SFTP and cloud-drive support.",
     quickAnswer:
-      "Shuffle is a free, open source alternative to the paid ForkLift. Choose Shuffle if you want the fastest, cleanest GPU-rendered browsing with a command palette, a preview pane and SFTP at no cost; choose ForkLift if you need S3, WebDAV and other protocols beyond SFTP, or folder sync, which are ForkLift's core strengths.",
+      "Shuffle is a free, open source alternative to the paid ForkLift. Choose Shuffle if you want the fastest, cleanest GPU-rendered browsing with a command palette, a preview pane and SFTP at no cost; choose ForkLift if you need S3, FTP and other protocols built in, or folder sync, which are ForkLift's core strengths.",
     bestFor: {
       shuffle:
         "People who mainly manage local files and want maximum speed, a command palette, and no license fee.",
@@ -170,7 +170,7 @@ export const comparisons: Comparison[] = [
       { feature: "Tabs", shuffle: true, them: true },
       { feature: "Fuzzy command palette", shuffle: "⌘P", them: false },
       { feature: "SFTP", shuffle: "Saved servers, remote previews", them: true },
-      { feature: "S3 / WebDAV / FTP", shuffle: "Via mounted volumes", them: "Built in" },
+      { feature: "S3 / WebDAV / FTP", shuffle: "WebDAV via Connect to Server; others via mounted volumes", them: "Built in" },
       { feature: "Folder sync", shuffle: false, them: true },
       { feature: "Deep theming", shuffle: true, them: "Limited" },
       { feature: "Large-directory performance", shuffle: "GPU-smooth", them: "Good" },
@@ -185,10 +185,10 @@ export const comparisons: Comparison[] = [
       },
       {
         q: "Does Shuffle support SFTP and cloud servers like ForkLift?",
-        a: "Shuffle has built-in SFTP with saved servers and remote previews in the sidebar, and Dropbox, Google Drive, OneDrive and iCloud appear automatically with sync badges, download-on-demand and Free Up Space. ForkLift still covers more protocols (S3, WebDAV, FTP) natively and has a folder-sync engine, which Shuffle does not.",
+        a: "Shuffle has built-in SFTP on its own SSH engine, with saved servers, remote previews and resumable transfers. It can also mount WebDAV shares from Connect to Server. Dropbox, Google Drive, OneDrive and iCloud appear automatically with sync badges, download-on-demand and Free Up Space. ForkLift still covers more protocols (S3, WebDAV, FTP) natively and has a folder-sync engine, which Shuffle does not.",
       },
     ],
-    updated: UPDATED,
+    updated: "2026-12-23",
   },
   {
     slug: "marta",

@@ -13,9 +13,68 @@ export type Release = {
   highlights: string[];
   /** Mark the big feature releases so the timeline can emphasize them. */
   major?: boolean;
+  /** Optional extra link, e.g. a security advisory. */
+  link?: { label: string; url: string };
 };
 
 export const releases: Release[] = [
+  {
+    version: "0.5.10",
+    date: "2026-12-21",
+    title: "Space opens Quick Look",
+    highlights: [
+      "Space opens and closes Quick Look, like Finder; ⇧Space shows or hides the preview pane",
+      "The sidebar lists your own Finder Favorites, in Finder's order",
+      "Pasting to and from servers and phones works again",
+      "New installs don't ask for access to every protected folder at once",
+    ],
+  },
+  {
+    version: "0.5.9",
+    date: "2026-12-21",
+    title: "Tabs that scroll",
+    highlights: [
+      "Swipe or use the mouse wheel to reach tabs that don't fit",
+      "The + button stays visible, and each side of a split scrolls on its own",
+    ],
+  },
+  {
+    version: "0.5.8",
+    date: "2026-12-15",
+    title: "Security fix, Android phones & flat view",
+    highlights: [
+      "Security fix: a crafted file name could run commands when you used Make Alias, Set Tag or Set Desktop Picture on it. Every version before 0.5.8 is affected, so please update",
+      "Browse and copy files on Android phones over USB",
+      "Replace, Keep Both or Skip when a pasted or dropped name is taken",
+      "Flat view of a folder and its subfolders, two-finger swipe to go back, interface size setting",
+    ],
+    link: {
+      label: "Security advisory GHSA-6963-x8wg-55jc",
+      url: `${site.githubUrl}/security/advisories/GHSA-6963-x8wg-55jc`,
+    },
+  },
+  {
+    version: "0.5.7",
+    date: "2026-12-12",
+    title: "Built-in SSH engine",
+    highlights: [
+      "SFTP runs on Shuffle's own SSH engine, with one shared connection per server",
+      "Your ~/.ssh/config still applies: aliases, keys, agents and jump hosts",
+      "Transfers show size and speed, with pause, resume, cancel and retry",
+      "Fingerprint check before the first connection to a new server",
+    ],
+  },
+  {
+    version: "0.5.6",
+    date: "2026-12-11",
+    title: "Remote editing, WebDAV & saved searches",
+    highlights: [
+      "Hosts from your SSH config in the sidebar; edit remote files in place",
+      "Mount WebDAV shares from Connect to Server",
+      "Saved searches, search results in a tab, and ⌘F for Search",
+      "Folder tree, resizable sidebar, and themes that follow macOS light and dark mode",
+    ],
+  },
   {
     version: "0.5.5",
     date: "2026-12-02",

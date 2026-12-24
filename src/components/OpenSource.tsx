@@ -11,6 +11,9 @@ const contributors = [
   "PWS-DevRel",
   "podgerg",
   "ConfusedG33K",
+  "PendelinP",
+  "marcelkb",
+  "markeglseder",
 ];
 
 const buildSteps = [

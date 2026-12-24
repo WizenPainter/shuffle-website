@@ -5,6 +5,8 @@ export type BlogPost = {
   description: string;
   /** ISO publish date - also used for sitemap lastModified and JSON-LD. */
   date: string;
+  /** ISO date of the last content change, when later than `date`. */
+  updated?: string;
   readingTime: string;
   tags: string[];
   /** Posts with hands-on client-side demos get a badge on the index. */
@@ -19,6 +21,7 @@ export const posts: BlogPost[] = [
     description:
       "Shuffle, Path Finder, ForkLift, Marta, QSpace, Nimble Commander and Commander One compared on speed, price, dual panes, and power features.",
     date: "2026-07-14",
+    updated: "2026-12-23",
     readingTime: "11 min read",
     tags: ["Comparisons", "macOS"],
   },
