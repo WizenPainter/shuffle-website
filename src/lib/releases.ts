@@ -19,6 +19,20 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.6.0",
+    date: "2026-12-25",
+    title: "Shuffle in seven languages",
+    highlights: [
+      "New, in beta: Simplified Chinese, Spanish, French, German, Japanese and Brazilian Portuguese",
+      "Shuffle follows your Mac's language; change it any time in Settings › General",
+      "The beta translations were made with AI and need native speakers: anyone can help improve them, even by fixing a single word",
+    ],
+    link: {
+      label: "Help translate Shuffle",
+      url: site.translateUrl,
+    },
+  },
+  {
     version: "0.5.11",
     date: "2026-12-25",
     title: "Security fixes, safer copies & servers",

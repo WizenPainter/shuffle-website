@@ -149,6 +149,28 @@ export default function OpenSource() {
             </a>
 
             <div className="mt-10 border-t border-white/[0.07] pt-8">
+              <h3 className="font-semibold text-white">
+                Help translate Shuffle
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/55">
+                <span lang="zh-Hans">简体中文</span>,{" "}
+                <span lang="es">Español</span>, <span lang="fr">Français</span>
+                , <span lang="de">Deutsch</span>, <span lang="ja">日本語</span>{" "}
+                and <span lang="pt-BR">Português</span> are in beta: they were
+                translated with AI and need native speakers. Anyone can
+                contribute, even by fixing a single word.{" "}
+                <a
+                  href={site.translateUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-brand-300 underline-offset-4 hover:underline"
+                >
+                  See how
+                </a>
+              </p>
+            </div>
+
+            <div className="mt-10 border-t border-white/[0.07] pt-8">
               <p className="text-sm text-white/55">
                 Built in the open, with features, fixes, reviews and the
                 Homebrew tap from:

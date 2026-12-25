@@ -14,6 +14,9 @@ export const site = {
   // GitHub repo, in "owner/name" form - the single source for every GitHub URL.
   githubRepo: "WizenPainter/shuffle",
   githubUrl: "https://github.com/WizenPainter/shuffle",
+  // How to correct a translation or add a language.
+  translateUrl:
+    "https://github.com/WizenPainter/shuffle/blob/master/lang/README.md",
   // The DMG asset filename attached to each GitHub Release. It MUST be named
   // this exactly on every release, so the stable "latest" link below always
   // resolves. (Your build script produces Shuffle-<version>.dmg - upload a copy
@@ -31,7 +34,7 @@ export const site = {
   // Latest shipped version, used for structured data and static copy. The
   // download buttons read the live version from the GitHub API, so this only
   // needs bumping when the site content is refreshed for a new release.
-  version: "0.5.11",
+  version: "0.6.0",
   // Homebrew cask (community-maintained tap).
   brewCommand: "brew install --cask ConfusedG33K/tap/shuffle",
   price: 0,
@@ -85,6 +88,10 @@ export const faqs: Faq[] = [
   {
     q: "Does Shuffle support SFTP and cloud drives?",
     a: "Yes. Shuffle has a built-in SSH engine for SFTP: it reads your ~/.ssh/config, keeps one connection per server, and shows saved servers in the sidebar with remote previews and pausable, resumable transfers. Dropbox, Google Drive, OneDrive and iCloud Drive appear automatically with sync badges, download-on-demand, Free Up Space and Sync Now, and the command palette searches them too.",
+  },
+  {
+    q: "What languages does Shuffle support?",
+    a: "English, plus six languages in beta: Simplified Chinese, Spanish, French, German, Japanese and Brazilian Portuguese. Shuffle follows your Mac's language, and you can change it in Settings > General. The beta translations were made with AI and haven't been checked by native speakers yet, so some texts may be wrong. Anyone can help improve them or propose a new language on GitHub, and no programming is needed.",
   },
   {
     q: "Is Shuffle open source?",
