@@ -6,7 +6,7 @@
 
 - **Name:** Shuffle
 - **Category:** File manager / file explorer for macOS (Finder alternative)
-- **Latest version:** 0.5.10 (December 2026). Under active development, with releases every few weeks.
+- **Latest version:** 0.5.11 (December 2026). Under active development, with releases every few weeks.
 - **Price:** Free and open source (MIT license). A one-time purchase for extra power-user features may be added someday - if so, one payment only, no subscriptions.
 - **Platform:** macOS 12 or later. Universal binary: runs natively on Apple Silicon (M-series) and Intel Macs.
 - **Distribution:** Signed and notarized by Apple, self-updating from inside the app, with build-provenance attestations on every release. Also installable with Homebrew: `brew install --cask ConfusedG33K/tap/shuffle` (community tap).
@@ -65,6 +65,7 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 
 ## Recent releases
 
+- 0.5.11 (Dec 2026): Three security fixes affecting every earlier version, so update to 0.5.11 or later (https://github.com/WizenPainter/shuffle/security/advisories). Files dragged in from other apps are copied, interrupted server transfers no longer leave cut files, trash and delete run in the background, about 30 other fixes.
 - 0.5.10 (Dec 2026): Space opens Quick Look and Shift+Space toggles the preview pane (the reverse of earlier versions); the sidebar lists your Finder Favorites; pasting to and from servers and phones fixed.
 - 0.5.9 (Dec 2026): Tabs that don't fit now scroll.
 - 0.5.8 (Dec 2026): Security fix - in every version before 0.5.8, a crafted file name could run commands when Make Alias, Set Tag or Set Desktop Picture was used on it, so update to 0.5.8 or later (https://github.com/WizenPainter/shuffle/security/advisories/GHSA-6963-x8wg-55jc). Also Android phones over USB, Replace / Keep Both / Skip, flat view.

@@ -257,7 +257,7 @@ export default function FileExplorerForMac() {
         <li>
           <strong>Shuffle</strong>{" "}(ours) is free and open source, and runs
           on macOS 12 or later. It has all four of those. Its limits: it is a
-          young app at version 0.5.10, its interface is only in English, and
+          young app at version 0.5.11, its interface is only in English, and
           a single click opens folders until you turn on{" "}
           <strong>Double-click to open folders</strong>. It does not replace
           the desktop or the open and save dialogs. See{" "}

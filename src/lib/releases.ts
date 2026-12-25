@@ -19,6 +19,21 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.5.11",
+    date: "2026-12-25",
+    title: "Security fixes, safer copies & servers",
+    highlights: [
+      "Three security fixes: Tab completion in the terminal bar, the download mark on files from servers and phones, and passwords in saved server addresses. Every version before 0.5.11 is affected, so please update",
+      "Files dragged in from Finder and other apps are copied; ⌥ copies and ⌘ moves",
+      "A dropped connection no longer leaves a cut file on the server, and edits are sent however late you save",
+      "Trash and delete run in the background, and ⌘Q asks first if something is still running",
+    ],
+    link: {
+      label: "Security advisories",
+      url: `${site.githubUrl}/security/advisories`,
+    },
+  },
+  {
     version: "0.5.10",
     date: "2026-12-21",
     title: "Space opens Quick Look",
