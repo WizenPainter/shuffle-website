@@ -6,7 +6,7 @@
 
 - **Name:** Shuffle
 - **Category:** File manager / file explorer for macOS (Finder alternative)
-- **Latest version:** 0.6.0 (December 2026). Under active development, with releases every few weeks.
+- **Latest version:** 0.6.1 (December 2026). Under active development, with releases every few weeks.
 - **Price:** Free and open source (MIT license). A one-time purchase for extra power-user features may be added someday - if so, one payment only, no subscriptions.
 - **Languages:** English; Simplified Chinese, Spanish, French, German, Japanese and Brazilian Portuguese in beta (translated with AI, corrections by anyone welcome: https://github.com/WizenPainter/shuffle/blob/master/lang/README.md).
 - **Platform:** macOS 12 or later. Universal binary: runs natively on Apple Silicon (M-series) and Intel Macs.
@@ -66,6 +66,7 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 
 ## Recent releases
 
+- 0.6.1 (Dec 2026): Five security fixes affecting every earlier version, so update to 0.6.1 or later (https://github.com/WizenPainter/shuffle/security/advisories). Finder's coloured tags. Asks before replacing a server file that someone else changed.
 - 0.6.0 (Dec 2026): Six new interface languages, in beta: Simplified Chinese, Spanish, French, German, Japanese and Brazilian Portuguese. Follows the Mac's language, or pick one in Settings > General.
 - 0.5.11 (Dec 2026): Three security fixes affecting every earlier version, so update to 0.5.11 or later (https://github.com/WizenPainter/shuffle/security/advisories). Files dragged in from other apps are copied, interrupted server transfers no longer leave cut files, trash and delete run in the background, about 30 other fixes.
 - 0.5.10 (Dec 2026): Space opens Quick Look and Shift+Space toggles the preview pane (the reverse of earlier versions); the sidebar lists your Finder Favorites; pasting to and from servers and phones fixed.

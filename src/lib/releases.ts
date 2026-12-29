@@ -19,6 +19,21 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.6.1",
+    date: "2026-12-29",
+    title: "Security fixes, Finder tags & safer server edits",
+    highlights: [
+      "Five security fixes: Tab completion in the terminal bar, and how server passwords and private files are handled. Every version before 0.6.1 is affected, so please update",
+      "Finder's coloured tags show next to your files, and you can set them in Shuffle",
+      "Shuffle asks before replacing a server file that changed since you opened it",
+      "One failed item no longer stops an upload, and cancelling keeps what had finished",
+    ],
+    link: {
+      label: "Security advisories",
+      url: `${site.githubUrl}/security/advisories`,
+    },
+  },
+  {
     version: "0.6.0",
     date: "2026-12-25",
     title: "Shuffle in seven languages",

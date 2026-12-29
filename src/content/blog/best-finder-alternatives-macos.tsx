@@ -189,7 +189,7 @@ export default function BestFinderAlternativesMacos() {
         <Link href="/vs/finder">Shuffle vs Finder comparison</Link>.
       </p>
       <p>
-        The limits: it is young - version 0.6.0, with its first public
+        The limits: it is young - version 0.6.1, with its first public
         releases in July 2026 - and still changing quickly. It has no S3
         client, no folder sync or folder comparison, and every language
         except English is still in beta. A single click opens a folder by default, which

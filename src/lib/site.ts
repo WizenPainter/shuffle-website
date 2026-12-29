@@ -34,7 +34,7 @@ export const site = {
   // Latest shipped version, used for structured data and static copy. The
   // download buttons read the live version from the GitHub API, so this only
   // needs bumping when the site content is refreshed for a new release.
-  version: "0.6.0",
+  version: "0.6.1",
   // Homebrew cask (community-maintained tap).
   brewCommand: "brew install --cask ConfusedG33K/tap/shuffle",
   price: 0,

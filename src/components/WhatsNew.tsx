@@ -12,7 +12,7 @@ export default function WhatsNew() {
     <section id="whats-new" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading eyebrow="What's new" title="Shipping every few weeks">
-          Eighteen releases since August, most of them shaped by issues and pull
+          Nineteen releases since August, most of them shaped by issues and pull
           requests from the community. Here are the highlights.
         </SectionHeading>
 
