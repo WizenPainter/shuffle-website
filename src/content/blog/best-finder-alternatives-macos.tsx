@@ -17,7 +17,7 @@ export default function BestFinderAlternativesMacos() {
         what we say about it accordingly. This is a comparison of published
         facts, not a lab test. We checked every price, license, version and
         system requirement below on the developer&apos;s own site,
-        repository or App Store page on December 29, 2026, so the list is
+        repository or App Store page in December 2026, so the list is
         current for the start of 2027.
       </p>
 
@@ -386,8 +386,7 @@ export default function BestFinderAlternativesMacos() {
         file operations you can undo, and list columns filled in by your own
         scripts. It connects to SMB, NFS, WebDAV and FTP servers; its site does
         not mention SFTP. It costs $20 once for up to three Macs, with all
-        future updates, and has a 7-day trial. Until the end of 2026 it is on
-        sale for $12. It needs macOS 14 or later.
+        future updates, and has a 7-day trial. It needs macOS 14 or later.
       </p>
 
       <h3>Commander One</h3>
