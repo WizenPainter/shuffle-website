@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import { site } from "@/lib/site";
+import { ogImage, site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 
 const geistSans = Geist({
@@ -55,13 +55,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "Shuffle - a fast, native file manager for macOS",
-      },
+      ogImage,
     ],
   },
   twitter: {

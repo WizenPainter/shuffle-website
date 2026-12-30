@@ -1,3 +1,6 @@
+const ONE_LINER =
+  "Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native Finder alternative built in Rust.";
+
 export const site = {
   name: "Shuffle",
   tagline: "A modern file explorer for macOS, built for speed.",
@@ -7,13 +10,18 @@ export const site = {
   // follow image redirects). If the primary domain in Vercel ever flips to
   // the bare domain, change this ONE value to match.
   url: "https://www.shuffleapp.co",
-  // One-sentence factual summary, reused across metadata and structured data
-  // so search engines and AI assistants get a single consistent description.
-  description:
-    "Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native Finder alternative with dual panes, tabs, a millisecond command palette, a full preview pane, undoable file operations, SFTP and cloud drives, and deep theming. Built in Rust; universal for Apple Silicon and Intel.",
+  // The one sentence that describes Shuffle. `description`, the FAQ, the
+  // structured data and public/llms.txt all open with it word for word; use the
+  // same sentence on GitHub, AlternativeTo and other listings.
+  oneLiner: ONE_LINER,
+  // The sentence plus the main features, reused across metadata and structured
+  // data so search engines and AI assistants get a single description.
+  description: `${ONE_LINER} It has dual panes, tabs, a millisecond command palette, a full preview pane, undoable file operations, SFTP and cloud drives, and deep theming, and runs on Apple Silicon and Intel.`,
   // GitHub repo, in "owner/name" form - the single source for every GitHub URL.
   githubRepo: "WizenPainter/shuffle",
   githubUrl: "https://github.com/WizenPainter/shuffle",
+  alternativeToUrl:
+    "https://alternativeto.net/software/shuffle-file-explorer/about/",
   // How to correct a translation or add a language.
   translateUrl:
     "https://github.com/WizenPainter/shuffle/blob/master/lang/README.md",
@@ -57,13 +65,23 @@ export const site = {
   },
 };
 
+/** Social preview image. A page that sets its own `openGraph` must pass this
+ * again: Next.js replaces the layout's object instead of merging it. */
+export const ogImage = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Shuffle - a fast, native file manager for macOS",
+};
+
 export type Faq = { q: string; a: string };
 
 /** Q&A used both for the on-page FAQ and FAQPage JSON-LD (SEO + AI answers). */
 export const faqs: Faq[] = [
   {
     q: "What is Shuffle?",
-    a: "Shuffle is a free and open source file manager for macOS - a fast, native alternative to Finder. It is GPU-rendered with Metal and built in Rust, so it stays instant even in folders with 100,000+ items, and adds power-user tools like dual panes, tabs, a command palette, a full preview pane, undo for every file operation, SFTP, and deep theming.",
+    a: `${ONE_LINER} It draws its window with Metal, so it stays instant even in folders with 100,000+ items, and adds power-user tools like dual panes, tabs, a command palette, a full preview pane, undo for file operations, SFTP, and deep theming.`,
   },
   {
     q: "Is Shuffle free?",
@@ -71,7 +89,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Is Shuffle a good Finder alternative?",
-    a: "Shuffle is designed as a Finder alternative for power users. It keeps Finder's conventions (the same shortcuts, Get Info, Share, Quick Look, copy and paste that works with Finder) and adds dual-pane split views, tabs that restore on launch, a millisecond fuzzy command palette, a preview pane for code, Markdown, CSV, PDFs, video and archives, undo for every file operation, SFTP servers, cloud-drive sync controls, and dozens of themes - all with native, GPU-rendered speed.",
+    a: "Shuffle is designed as a Finder alternative for power users. It keeps Finder's conventions (the same shortcuts, Get Info, Share, Quick Look, copy and paste that works with Finder) and adds dual-pane split views, tabs that restore on launch, a millisecond fuzzy command palette, a preview pane for code, Markdown, CSV, PDFs, video and archives, undo for file operations, SFTP servers, cloud-drive sync controls, and dozens of themes - all with native, GPU-rendered speed.",
   },
   {
     q: "Does Shuffle run on Intel Macs?",

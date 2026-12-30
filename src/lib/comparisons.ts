@@ -41,6 +41,8 @@ export type Comparison = {
   /** Honest closing take. */
   verdict: string;
   faqs: { q: string; a: string }[];
+  /** Pages the competitor facts were checked on, as of `updated`. */
+  sources?: { label: string; url: string }[];
   /** Sitemap freshness. */
   updated: string;
 };
@@ -317,6 +319,63 @@ export const comparisons: Comparison[] = [
       },
     ],
     updated: UPDATED,
+  },
+  {
+    slug: "nimble-commander",
+    competitor: "Nimble Commander",
+    competitorUrl: "https://magnumbytes.com",
+    title: "Nimble Commander alternative: Shuffle compared",
+    description:
+      "Nimble Commander is no longer actively maintained as of November 2026. What that means for you, and how the free, open source Shuffle compares.",
+    intro:
+      "Nimble Commander is a free, open source dual-pane file manager that Mac power users relied on for 13 years. In November 2026 its author stopped maintaining it. Shuffle is also free and open source, and is being actively developed, but it is not a copy: some Nimble Commander tools have no equivalent in it.",
+    quickAnswer:
+      "Nimble Commander is no longer actively maintained: on November 1, 2026 its author said version 1.9.0 will likely be the last. Shuffle is a free, open source (MIT) alternative for macOS 12 and later that is in active development, with two panes, tabs, a command palette, undo and SFTP. Keep Nimble Commander for now if you depend on its built-in terminal, admin mode or browsing inside archives, because Shuffle has none of those.",
+    bestFor: {
+      shuffle:
+        "People who want a maintained, free two-pane file manager with a preview pane, undo and a more Mac-like set of shortcuts.",
+      them: "People who depend on its terminal emulator, admin mode, FTP or archive browsing, and accept that fixes for future macOS versions may not come.",
+    },
+    rows: [
+      { feature: "Maintained", shuffle: "Yes, 0.6.1 in December 2026", them: "No, 1.9.0 (November 1, 2026) is likely the last" },
+      { feature: "Price", shuffle: "Free", them: "Free" },
+      { feature: "License", shuffle: "MIT", them: "GPL-3.0" },
+      { feature: "Needs", shuffle: "macOS 12+", them: "macOS 12+" },
+      { feature: "Apple Silicon and Intel", shuffle: true, them: true },
+      { feature: "Dual-pane view", shuffle: "Optional split", them: "Always" },
+      { feature: "Tabs", shuffle: true, them: true },
+      { feature: "Undo for file operations", shuffle: "Move, copy, rename, trash, symlink", them: "Not listed" },
+      { feature: "Preview", shuffle: "Pane: code, Markdown, CSV, PDF, media", them: "Viewer: text, hex, Quick Look" },
+      { feature: "SFTP", shuffle: true, them: true },
+      { feature: "WebDAV", shuffle: "Mounted through macOS", them: "Built in" },
+      { feature: "FTP", shuffle: "Read-only, through macOS", them: true },
+      { feature: "Browse archives like folders", shuffle: "Lists zip and tar contents", them: true },
+      { feature: "Terminal", shuffle: "Command bar (cd, Tab completion)", them: "Full emulator, not in the App Store version" },
+      { feature: "Admin mode", shuffle: false, them: "Yes, not in the App Store version" },
+      { feature: "Batch rename", shuffle: "Replace, add text, number", them: "Patterns, counters, regex" },
+    ],
+    verdict:
+      "Nothing breaks today: version 1.9.0 was updated for macOS 27 (Golden Gate) and you can still download it. The question is what happens after the next macOS release. If you mostly use two panes, tabs, search and SFTP, Shuffle covers that and is still being fixed. If the terminal, admin mode or FTP are why you chose Nimble Commander, look at Double Commander or paid ForkLift first, or follow the forks that its author lists in the announcement.",
+    faqs: [
+      {
+        q: "Is Nimble Commander discontinued?",
+        a: "Its author, Michael Kazakov, announced on November 1, 2026 that active development and maintenance are over and that version 1.9.0 will likely be the last one. The source code stays public under GPL-3.0, the app can still be downloaded, and the announcement links to several forks started by other people.",
+      },
+      {
+        q: "What is a good free replacement for Nimble Commander?",
+        a: "Shuffle and Double Commander are both free, open source and in active development. Shuffle is made for the Mac, signed and notarized, and has two panes, a command palette and SFTP. Double Commander is closer to the classic layout, with F-key commands, FTP and archives that open like folders, but macOS may warn you the first time you open it.",
+      },
+      {
+        q: "Does Shuffle use the same F-key shortcuts as Nimble Commander?",
+        a: "No. Shuffle follows Finder's shortcuts, such as Command-C and Command-V to copy files and Command-Delete to move them to the Trash. In a split window you can also right-click files to copy or move them to the other pane. Most shortcuts can be changed in Settings.",
+      },
+    ],
+    sources: [
+      { label: "maintenance announcement", url: "https://github.com/mikekazakov/nimble-commander/discussions/756" },
+      { label: "magnumbytes.com", url: "https://magnumbytes.com/" },
+      { label: "Nimble Commander help", url: "https://github.com/mikekazakov/nimble-commander/blob/main/Docs/Help.md" },
+    ],
+    updated: "2026-12-29",
   },
 ];
 

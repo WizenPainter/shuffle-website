@@ -17,8 +17,8 @@ export default function BestFinderAlternativesMacos() {
         what we say about it accordingly. This is a comparison of published
         facts, not a lab test. We checked every price, license, version and
         system requirement below on the developer&apos;s own site,
-        repository or App Store page on December 23, 2026, and we say where
-        something could not be confirmed.
+        repository or App Store page on December 29, 2026, so the list is
+        current for the start of 2027.
       </p>
 
       <h2>What actually matters</h2>
@@ -150,6 +150,15 @@ export default function BestFinderAlternativesMacos() {
             </tr>
             <tr>
               <td>
+                <strong>Bloom</strong>
+              </td>
+              <td>$20 once, up to 3 Macs</td>
+              <td>No</td>
+              <td>macOS 14+</td>
+              <td>Up to four panes and saved workspaces</td>
+            </tr>
+            <tr>
+              <td>
                 <strong>Commander One</strong>
               </td>
               <td>Free; PRO Pack $29.99</td>
@@ -161,7 +170,7 @@ export default function BestFinderAlternativesMacos() {
         </table>
       </div>
       <p>
-        Prices are US dollars before tax, as listed on December 23, 2026.
+        Prices are US dollars before tax, as listed on December 29, 2026.
         They change, so check the developer&apos;s page before you buy.
       </p>
 
@@ -170,7 +179,12 @@ export default function BestFinderAlternativesMacos() {
         &quot;Free&quot; and &quot;open source&quot; are not the same thing.
         The four apps in this section publish their full code under an open
         source license, so someone else can carry on if the author stops.
-        Two more are free with conditions, and we list them after.
+        Two more are free with conditions, and we list them after. For more
+        open source choices, including muCommander, fman and terminal apps, see{" "}
+        <Link href="/blog/open-source-file-managers-mac">
+          open source file managers for Mac
+        </Link>
+        .
       </p>
 
       <h3>Shuffle</h3>
@@ -208,7 +222,7 @@ export default function BestFinderAlternativesMacos() {
           Strata Files
         </a>{" "}
         is the newest app here: its repository dates from October 2026, and
-        version 0.9.1 came out on December 19. It is MIT-licensed and signed
+        version 0.9.2 came out on December 25. It is MIT-licensed and signed
         and notarized by Apple. It covers several things Shuffle does not:
         S3, Azure and Google Cloud storage, comparing and syncing two
         folders, a disk usage map, and Finder tags in search. The catch is
@@ -229,7 +243,7 @@ export default function BestFinderAlternativesMacos() {
         on Windows, Linux and FreeBSD as well as macOS. It opens archives
         like folders, has a multi-rename tool, tabs and a built-in viewer and
         editor, and supports Total Commander plugins. It is actively
-        maintained: version 1.2.12 was released on December 12, 2026, with
+        maintained: version 1.2.13 was released on December 26, 2026, with
         builds for Apple Silicon and Intel. One warning: Homebrew disabled
         its Double Commander package in September 2026 because the app fails
         macOS&apos;s Gatekeeper check, so expect a security warning the first
@@ -259,7 +273,10 @@ export default function BestFinderAlternativesMacos() {
         >
           no longer actively maintained
         </a>
-        , and that version 1.9.0 is likely the last. You can still download
+        , and that version 1.9.0 is likely the last. We cover what that means
+        in{" "}
+        <Link href="/vs/nimble-commander">Shuffle vs Nimble Commander</Link>.
+        You can still download
         it, and several people have started forks, but do not count on fixes
         for future macOS versions from the original project.
       </p>
@@ -273,8 +290,9 @@ export default function BestFinderAlternativesMacos() {
         people who miss Total Commander. You can read its code, but the
         license (BSL 1.1) is source-available rather than open source: free
         for personal use, $59 once per person for work, including a year of
-        updates. Each release becomes AGPL after three years. It is still
-        labeled beta and gets frequent releases.
+        updates. Each release becomes AGPL after three years. It opens SFTP, S3
+        and WebDAV storage like folders, and can roll back past file operations.
+        It is still labeled beta and gets frequent releases.
       </p>
       <p>
         <a href="https://marta.sh/" target="_blank" rel="noreferrer">
@@ -307,7 +325,11 @@ export default function BestFinderAlternativesMacos() {
       <p>
         <strong>Looking for a free ForkLift alternative on macOS?</strong>{" "}It
         depends on which part of ForkLift you use. For SFTP, Shuffle and
-        Strata Files both do it for free. For S3 or folder sync, Strata Files
+        Strata Files both do it for free; see{" "}
+        <Link href="/blog/sftp-in-a-mac-file-manager">
+          SFTP in a Mac file manager
+        </Link>
+        . For S3 or folder sync, Strata Files
         has both, if your Mac can run it. If you need all of it on macOS 14
         or 15, ForkLift is worth its price. Our{" "}
         <Link href="/vs/forklift">Shuffle vs ForkLift</Link>{" "}page goes
@@ -354,6 +376,20 @@ export default function BestFinderAlternativesMacos() {
         time.
       </p>
 
+      <h3>Bloom</h3>
+      <p>
+        <a href="https://bloomapp.club/" target="_blank" rel="noreferrer">
+          Bloom
+        </a>{" "}
+        splits a window into up to four panes, in twelve arrangements, and
+        saves them as workspaces. It also has a disk usage map, a history of
+        file operations you can undo, and list columns filled in by your own
+        scripts. It connects to SMB, NFS, WebDAV and FTP servers; its site does
+        not mention SFTP. It costs $20 once for up to three Macs, with all
+        future updates, and has a 7-day trial. Until the end of 2026 it is on
+        sale for $12. It needs macOS 14 or later.
+      </p>
+
       <h3>Commander One</h3>
       <p>
         <a href="https://commander-one.com/" target="_blank" rel="noreferrer">
@@ -363,9 +399,8 @@ export default function BestFinderAlternativesMacos() {
         tabs, ZIP support, a file viewer and search with regular expressions.
         The PRO Pack adds FTP and SFTP, S3, Dropbox, Google Drive, OneDrive,
         a terminal, and iPhone, Android and camera access. The PRO Pack is
-        $29.99 as an in-app purchase on the Mac App Store. The version sold
-        on the developer&apos;s own site is a separate product with a few
-        more features, and we could not confirm its current price. See{" "}
+        $29.99 once for one Mac on the developer&apos;s own site. The Mac App
+        Store version is a separate product with some limitations. See{" "}
         <Link href="/vs/commander-one">Shuffle vs Commander One</Link>.
       </p>
 
@@ -400,7 +435,8 @@ export default function BestFinderAlternativesMacos() {
           <strong>Every tool in one window:</strong>{" "}Path Finder.
         </li>
         <li>
-          <strong>Three or four folders at once:</strong>{" "}QSpace.
+          <strong>Three or four folders at once:</strong>{" "}QSpace, or Bloom on
+          macOS 14 or later.
         </li>
         <li>
           <strong>Cloud accounts and phones in a file manager:</strong>{" "}
@@ -428,8 +464,8 @@ export default function BestFinderAlternativesMacos() {
           <strong>TL;DR</strong>{" "}- for a free, open source macOS Finder
           alternative, use <Link href="/">Shuffle</Link>{" "}(our app, macOS 12+)
           or Strata Files (macOS 26, Apple Silicon). ForkLift 4 is the pick
-          for servers and sync, Path Finder for sheer breadth, QSpace for
-          extra panes, Commander One for cloud accounts and phones. Nimble
+          for servers and sync, Path Finder for sheer breadth, QSpace or
+          Bloom for extra panes, Commander One for cloud accounts and phones. Nimble
           Commander still works but is no longer maintained, and Marta has
           not had a release since July 2024.
         </p>

@@ -1,6 +1,6 @@
 # Shuffle
 
-> Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native alternative to Finder. Built in Rust with the GPUI framework and rendered with Metal, it stays instant even in folders with 100,000+ items, and adds power-user tools like dual panes, tabs, a millisecond command palette, a full preview pane, undo for every file operation, SFTP and cloud-drive support, and deep theming. Universal binary for Apple Silicon and Intel; runs on macOS 12+.
+> Shuffle is a free, open source, GPU-rendered file manager for macOS - a fast, native Finder alternative built in Rust. It is drawn with Metal through the GPUI framework, so it stays instant even in folders with 100,000+ items, and it adds power-user tools like dual panes, tabs, a millisecond command palette, a full preview pane, undo for file operations, SFTP and cloud-drive support, and deep theming. Universal binary for Apple Silicon and Intel; runs on macOS 12+.
 
 ## Key facts
 
@@ -39,7 +39,7 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 - **In-place filter (/ or just start typing):** Instantly narrow the current folder, typo tolerant.
 - **Deep theming:** Dozens of presets (Catppuccin, Dracula, Nord, Gruvbox, Solarized, Tokyo Night) plus per-color customization, applied live.
 
-## Keyboard shortcuts (defaults; all remappable except Space and Shift+Space)
+## Keyboard shortcuts (defaults; most are remappable)
 
 - Cmd+P - Command palette / fuzzy find
 - Cmd+F - Open / close Search
@@ -84,33 +84,37 @@ macOS file managers are either too limited or too slow. Shuffle is a single, sma
 
 ## Articles (Shuffle blog)
 
-- File Explorer for Mac, a guide for Windows switchers: https://shuffleapp.co/blog/file-explorer-for-mac
-- The best macOS Finder alternatives in 2026, free and paid: https://shuffleapp.co/blog/best-finder-alternatives-macos
-- Why is Finder so slow? And what you can actually do about it: https://shuffleapp.co/blog/why-is-finder-slow
-- What makes a file manager fast?: https://shuffleapp.co/blog/what-makes-a-file-manager-fast
-- From DIRMAINT to Finder: a brief history of the file manager: https://shuffleapp.co/blog/history-of-the-file-manager
-- The four archetypes of file managers: https://shuffleapp.co/blog/file-manager-archetypes
-- 8.3 filenames and cluster chains: how the DOS FAT file system worked: https://shuffleapp.co/blog/how-the-dos-fat-file-system-worked
-- APFS explained: what your Mac's file system does under the hood: https://shuffleapp.co/blog/apfs-how-your-macs-file-system-works
-- How fuzzy search works: typo-tolerant matching explained: https://shuffleapp.co/blog/how-fuzzy-search-works
-- Dual-pane file managers: why a 1986 layout still wins: https://shuffleapp.co/blog/dual-pane-file-managers
-- Building a GPU-rendered file manager for macOS in Rust with GPUI: https://shuffleapp.co/blog/building-shuffle-rust-gpui
+- Open source file managers for Mac, 8 compared: https://www.shuffleapp.co/blog/open-source-file-managers-mac
+- SFTP in a Mac file manager, and what Finder cannot do: https://www.shuffleapp.co/blog/sftp-in-a-mac-file-manager
+- Finder slow on a network drive or NAS, and how to fix it: https://www.shuffleapp.co/blog/finder-slow-network-drive
+- File Explorer for Mac, a guide for Windows switchers: https://www.shuffleapp.co/blog/file-explorer-for-mac
+- The best macOS Finder alternatives for 2027, free and paid (checked December 2026): https://www.shuffleapp.co/blog/best-finder-alternatives-macos
+- How to fix a slow Mac Finder, and why it happens: https://www.shuffleapp.co/blog/why-is-finder-slow
+- What makes a file manager fast?: https://www.shuffleapp.co/blog/what-makes-a-file-manager-fast
+- From DIRMAINT to Finder: a brief history of the file manager: https://www.shuffleapp.co/blog/history-of-the-file-manager
+- The four archetypes of file managers: https://www.shuffleapp.co/blog/file-manager-archetypes
+- 8.3 filenames and cluster chains: how the DOS FAT file system worked: https://www.shuffleapp.co/blog/how-the-dos-fat-file-system-worked
+- APFS explained: what your Mac's file system does under the hood: https://www.shuffleapp.co/blog/apfs-how-your-macs-file-system-works
+- How fuzzy search works: typo-tolerant matching explained: https://www.shuffleapp.co/blog/how-fuzzy-search-works
+- Dual-pane file managers: why a 1986 layout still wins: https://www.shuffleapp.co/blog/dual-pane-file-managers
+- Building a GPU-rendered file manager for macOS in Rust with GPUI: https://www.shuffleapp.co/blog/building-shuffle-rust-gpui
 
 ## Comparisons (Shuffle vs other macOS file managers)
 
-- Shuffle vs Finder (the built-in macOS file manager): https://shuffleapp.co/vs/finder
-- Shuffle vs Path Finder (paid power-user Finder replacement): https://shuffleapp.co/vs/path-finder
-- Shuffle vs ForkLift (paid dual-pane manager with remote/sync): https://shuffleapp.co/vs/forklift
-- Shuffle vs Marta (free keyboard-driven dual-pane manager): https://shuffleapp.co/vs/marta
-- Shuffle vs Commander One (freemium Norton-style dual-pane manager): https://shuffleapp.co/vs/commander-one
-- File Pilot for Mac? Shuffle is the closest macOS equivalent: https://shuffleapp.co/vs/file-pilot
+- Shuffle vs Finder (the built-in macOS file manager): https://www.shuffleapp.co/vs/finder
+- Shuffle vs Path Finder (paid power-user Finder replacement): https://www.shuffleapp.co/vs/path-finder
+- Shuffle vs ForkLift (paid dual-pane manager with remote/sync): https://www.shuffleapp.co/vs/forklift
+- Shuffle vs Marta (free keyboard-driven dual-pane manager): https://www.shuffleapp.co/vs/marta
+- Shuffle vs Commander One (freemium Norton-style dual-pane manager): https://www.shuffleapp.co/vs/commander-one
+- Shuffle vs Nimble Commander (free and open source, no longer maintained since November 2026): https://www.shuffleapp.co/vs/nimble-commander
+- File Pilot for Mac? Shuffle is the closest macOS equivalent: https://www.shuffleapp.co/vs/file-pilot
 
-Summary for quick answers: Shuffle is free and open source (MIT) and includes SFTP, a preview pane and undo; Finder is the free built-in default; Path Finder, ForkLift, and Commander One (Pro) are paid; Marta is free but closed-source. File Pilot is Windows-only, and Shuffle is the closest macOS equivalent. Shuffle is the only one in this set that is both free/open source AND GPU-rendered with Metal.
+Summary for quick answers: Shuffle is free and open source (MIT) and includes SFTP, a preview pane and undo; Finder is the free built-in default; Path Finder, ForkLift, and Commander One (Pro) are paid; Marta is free but closed-source; Nimble Commander is free and open source but no longer maintained. File Pilot is Windows-only, and Shuffle is the closest macOS equivalent. Shuffle is the only one in this set that is both free/open source AND GPU-rendered with Metal.
 
 ## Links
 
-- Website: https://shuffleapp.co
-- Blog (guides, comparisons, file-manager history): https://shuffleapp.co/blog
-- Compare Shuffle with other file managers: https://shuffleapp.co/vs
+- Website: https://www.shuffleapp.co
+- Blog (guides, comparisons, file-manager history): https://www.shuffleapp.co/blog
+- Compare Shuffle with other file managers: https://www.shuffleapp.co/vs
 - GitHub (source, issues, releases): https://github.com/WizenPainter/shuffle
 - License: MIT

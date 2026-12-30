@@ -5,6 +5,10 @@ import { comparisons } from "@/lib/comparisons";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const newestPost = posts[0]?.date ?? "2026-07-01";
+  const newestComparison = comparisons
+    .map((c) => c.updated)
+    .sort()
+    .at(-1)!;
 
   return [
     {
@@ -21,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}/vs`,
-      lastModified: new Date("2026-12-08"),
+      lastModified: new Date(newestComparison),
       changeFrequency: "monthly",
       priority: 0.8,
     },

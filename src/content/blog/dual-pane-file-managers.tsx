@@ -4,6 +4,14 @@ export default function DualPaneFileManagers() {
   return (
     <>
       <p>
+        <strong>Looking for a dual-pane file manager for your Mac?</strong>{" "}
+        Finder does not have two panes in one window. Free apps that do are{" "}
+        <Link href="/">Shuffle</Link>{" "}(ours), Double Commander and Marta;
+        paid ones include ForkLift, Path Finder and QSpace.{" "}
+        <a href="#mac-apps">The list is further down</a>. The rest of this
+        article is about why the layout works so well.
+      </p>
+      <p>
         Very few interface designs from 1986 are still in daily use,
         unchanged in their essentials. The two-panel file manager is one of
         them. It has outlived DOS, survived the mouse, shrugged off Windows
@@ -201,13 +209,95 @@ export default function DualPaneFileManagers() {
         gesture editors like Zed use. Each pane is a full citizen with its
         own tabs, its own navigation history, and its own in-place filter
         (<code>/</code>) - so filtering the source list to{" "}
-        <code>*.raw</code> does not disturb the destination side. Copy and
-        move default to the opposite pane, orthodox-style, and the command
+        <code>*.raw</code> does not disturb the destination side. Right-click
+        a selection to copy or move it to the opposite pane, and the command
         palette (<code>⌘P</code>) drives either side without touching the
         mouse. Close the second pane and you are back to a clean
         single-window browser - the geometry appears when the task needs it
         and disappears when it does not, which is, forty years on, exactly
         the point.
+      </p>
+
+      <h2 id="mac-apps">Dual-pane file managers for Mac in 2026</h2>
+      <p>
+        Prices and features are from each developer&apos;s own page, checked on
+        December 29, 2026. Marta&apos;s row was last checked on December 23.
+      </p>
+      <div className="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>App</th>
+              <th>Price</th>
+              <th>Open source?</th>
+              <th>How the panes work</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Shuffle</strong>{" "}(ours)
+              </td>
+              <td>Free</td>
+              <td>Yes, MIT</td>
+              <td>One pane until you drag a tab to the edge, then two</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Double Commander</strong>
+              </td>
+              <td>Free</td>
+              <td>Yes, GPL-2.0</td>
+              <td>Always two, with F-key commands</td>
+            </tr>
+            <tr>
+              <td>
+                <Link href="/vs/marta">Marta</Link>
+              </td>
+              <td>Free while in beta</td>
+              <td>No</td>
+              <td>Two, set up in a text file</td>
+            </tr>
+            <tr>
+              <td>
+                <Link href="/vs/commander-one">Commander One</Link>
+              </td>
+              <td>Free; PRO Pack $29.99</td>
+              <td>No</td>
+              <td>Two, in the classic layout</td>
+            </tr>
+            <tr>
+              <td>
+                <Link href="/vs/forklift">ForkLift 4</Link>
+              </td>
+              <td>From $19.95 once</td>
+              <td>No</td>
+              <td>Two, local or on a server, with folder sync</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>QSpace</strong>
+              </td>
+              <td>From $12.99 once</td>
+              <td>No</td>
+              <td>12 layouts, or your own</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Bloom</strong>
+              </td>
+              <td>$20 once</td>
+              <td>No</td>
+              <td>Up to four, in 12 arrangements</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        If you copy between two folders all day and like F-keys, start with
+        Double Commander. If you want one window that splits only when you need
+        it, try Shuffle. For three or more folders at once, look at QSpace or
+        Bloom.
       </p>
 
       <div className="callout">

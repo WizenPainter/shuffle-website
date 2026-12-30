@@ -5,7 +5,8 @@ export default function FileExplorerForMac() {
     <>
       <p>
         <strong>The short answer:</strong>{" "}the Mac&apos;s version of File
-        Explorer is called <strong>Finder</strong>. It is already installed
+        Explorer (once called Windows Explorer) is{" "}
+        <strong>Finder</strong>. It is already installed
         and always running: click the blue-and-white face at the left end of
         the Dock, or click the desktop and press <code>⌘N</code>. There is no
         Microsoft File Explorer for macOS, but most of what you miss is in
@@ -280,7 +281,7 @@ export default function FileExplorerForMac() {
         </li>
       </ul>
       <p>
-        We compare ten of them, with prices, in{" "}
+        We compare eleven of them, with prices, in{" "}
         <Link href="/blog/best-finder-alternatives-macos">
           the best macOS Finder alternatives
         </Link>

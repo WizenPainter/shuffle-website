@@ -4,164 +4,264 @@ export default function WhyIsFinderSlow() {
   return (
     <>
       <p>
-        Open a folder with ten thousand files in it and Finder hesitates. Click
-        into a directory on a network share and the beachball spins. If you
-        have ever wondered whether it&apos;s your Mac, your disk, or you - it
-        is almost certainly none of those. Finder&apos;s slowness has specific,
-        diagnosable causes, and most of them have workarounds. This article
-        walks through the real ones, in rough order of how often they bite.
+        <strong>The short answer:</strong>{" "}to fix a slow Finder on a Mac,
+        relaunch it first: hold <code>⌥</code>{" "}(Option), right-click the
+        Finder icon in the Dock and choose Relaunch. If one folder is still
+        slow, switch it to list view with <code>⌘2</code>, then press{" "}
+        <code>⌘J</code>{" "}and turn off icon previews and &quot;Calculate all
+        sizes.&quot; If every folder is slow, check for Spotlight indexing, a
+        stuck cloud drive or a nearly full disk.
+      </p>
+      <p>
+        Finder is slow when it does more work per file than you notice. Find
+        your symptom in the table, and go to the matching section if you want
+        to know why it happens.
       </p>
 
-      <h2>Finder does far more per file than you think</h2>
+      <h2>What to do, by symptom</h2>
+      <div className="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>What you see</th>
+              <th>Likely cause</th>
+              <th>What to do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Finder was fine yesterday, now everything is slow</td>
+              <td>Finder itself is stuck</td>
+              <td>
+                <a href="#relaunch">Relaunch Finder</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Slow in folders full of photos, videos or PDFs</td>
+              <td>Icon previews</td>
+              <td>
+                <a href="#previews">List view, previews off</a>
+              </td>
+            </tr>
+            <tr>
+              <td>List view is slow, sizes fill in one by one</td>
+              <td>Calculate all sizes</td>
+              <td>
+                <a href="#sizes">Turn it off</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Only slow on a server or NAS</td>
+              <td>Details fetched over the network</td>
+              <td>
+                <a href="#network">Skip .DS_Store files on shares</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Only slow in iCloud Drive, Dropbox or OneDrive</td>
+              <td>The sync app</td>
+              <td>
+                <a href="#cloud">Pause or update the sync app</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Slow since a macOS update or a big copy</td>
+              <td>Spotlight is indexing</td>
+              <td>
+                <a href="#spotlight">Leave the Mac on and plugged in</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Everything on the Mac is slow, not just Finder</td>
+              <td>Full disk, or another app</td>
+              <td>
+                <a href="#whole-mac">Check storage and Activity Monitor</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Only slow in folders with tens of thousands of files</td>
+              <td>The size of the folder</td>
+              <td>
+                <a href="#huge">Split it, or use another app</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Finder slows down</h2>
       <p>
-        When Finder displays a folder, it does not just read the list of names.
-        For every visible item it may also:
+        When Finder shows a folder, it does not just read the list of names. For
+        each item it may also:
       </p>
       <ul>
         <li>
-          generate or fetch a <strong>thumbnail preview</strong> of the file
-          contents (the QuickLook machinery),
+          create or load a <strong>preview</strong>{" "}of what is inside the
+          file,
         </li>
         <li>
-          read <strong>extended metadata</strong> - tags, comments, label
-          colors, where the file was downloaded from,
+          read <strong>extra details</strong>{" "}such as tags, comments and
+          dates,
         </li>
         <li>
-          resolve the file&apos;s <strong>icon</strong>, which for documents
-          means asking Launch Services which app owns it,
+          work out <strong>which icon</strong>{" "}to show, which for documents
+          depends on the app that opens them,
         </li>
         <li>
-          in list view with &quot;Calculate all sizes&quot; enabled,
-          recursively <strong>stat entire subtrees</strong> to show folder
-          sizes.
+          add up <strong>folder sizes</strong>, if you turned that on, by going
+          through everything inside each folder.
         </li>
       </ul>
       <p>
-        Each of these is cheap for one file. Multiplied by thousands of files - 
-        and re-done as you scroll - they add up to the lag you feel. The fixes
-        below mostly work by turning off work you did not ask for.
+        Each step is quick for one file. For thousands of files, repeated as
+        you scroll, it becomes the wait you notice. Most of the fixes below turn
+        off work you didn&apos;t ask for.
       </p>
 
-      <h2>The usual suspects, and their fixes</h2>
-
-      <h3>1. Icon previews and thumbnails</h3>
+      <h2 id="relaunch">1. Relaunch Finder</h2>
       <p>
-        In icon view, Finder renders a live preview of every image, PDF, and
-        video in the folder. In a folder of RAW photos this is brutal. Open{" "}
-        <strong>View &gt; Show View Options</strong> (<code>⌘J</code>) and uncheck{" "}
-        <strong>Show icon preview</strong> for heavy folders - or browse them
-        in list view, which requests far smaller previews.
+        Finder runs from the moment you log in, so it can get stuck like any
+        other app. Hold <code>⌥</code>, right-click the Finder icon in the Dock
+        and choose <strong>Relaunch</strong>. You can also press{" "}
+        <code>⌥⌘Esc</code>, select Finder and click Relaunch. Your files are
+        not affected; only Finder&apos;s windows close for a moment. Let any
+        copy finish first.
       </p>
 
-      <h3>2. &quot;Calculate all sizes&quot; in list view</h3>
+      <h2 id="previews">2. Turn off icon previews</h2>
       <p>
-        Innocent-looking checkbox, enormous cost: Finder walks every
-        subdirectory of every folder in the listing to display its total size,
-        and it re-walks them when things change. Turn it off in{" "}
-        <strong>View Options</strong> unless you truly need it, especially on
-        slow disks and network volumes.
+        In icon view, Finder draws a small picture of every image, PDF and
+        video. In a folder of camera photos that is a lot of reading. Open the
+        folder, press <code>⌘J</code>{" "}(View &gt; Show View Options) and turn
+        off <strong>Show icon preview</strong>. Or press <code>⌘2</code>{" "}for
+        list view, where the pictures are much smaller.
       </p>
 
-      <h3>3. Network shares and .DS_Store files</h3>
+      <h2 id="sizes">3. Turn off &quot;Calculate all sizes&quot;</h2>
       <p>
-        Finder stores each folder&apos;s view settings in a hidden{" "}
-        <code>.DS_Store</code> file inside that folder. On an SMB share, every
-        directory you open triggers reads and writes of these files over the
-        network - and on servers with many small round-trips, that is exactly
-        the worst access pattern. You can stop Finder writing them to network
-        volumes:
+        In list view this option shows the size of each folder, and to do that
+        Finder has to go through everything inside it. Press <code>⌘J</code>{" "}
+        in list view and turn off <strong>Calculate all sizes</strong>. When you
+        need the size of one folder, select it and press <code>⌘I</code>.
+      </p>
+
+      <h2 id="network">4. On a network drive, skip .DS_Store files</h2>
+      <p>
+        Finder keeps each folder&apos;s view settings in a hidden file called{" "}
+        <code>.DS_Store</code>, and on a server it has to fetch that over the
+        network. Apple documents{" "}
+        <a
+          href="https://support.apple.com/en-us/102064"
+          target="_blank"
+          rel="noreferrer"
+        >
+          a setting to speed up browsing on SMB shares
+        </a>
+        :
       </p>
       <pre>
         <code>
           defaults write com.apple.desktopservices DSDontWriteNetworkStores
-          -bool true
+          -bool TRUE
         </code>
       </pre>
       <p>
-        Log out and back in (or relaunch Finder) for it to take effect. There
-        is a matching <code>DSDontWriteUSBStores</code> key for external
-        drives.
+        Log out and back in afterwards. Folders on shares will then be listed
+        by name and won&apos;t remember other view settings. Our guide to{" "}
+        <Link href="/blog/finder-slow-network-drive">
+          Finder being slow on a network drive
+        </Link>{" "}
+        shows how to tell whether Finder or the network is to blame.
       </p>
 
-      <h3>4. Cloud placeholder files</h3>
+      <h2 id="cloud">5. Check your cloud drive</h2>
       <p>
-        iCloud Drive, Dropbox, OneDrive, and Google Drive all use{" "}
-        <strong>dataless placeholder files</strong>: the file exists in the
-        directory listing but its content lives in the cloud until first
-        access. Finder has to consult the sync extension for every item&apos;s
-        state (downloaded? syncing? cloud-only?), and a misbehaving sync
-        client can stall the whole folder view. If one particular synced
-        folder is always slow, the fix is usually in the sync app - pause it,
-        update it, or mark the folder as always-local.
+        iCloud Drive, Dropbox, OneDrive and Google Drive can show files that are
+        not on your Mac yet. Finder asks the sync app about each one: is it
+        downloaded, waiting or only online? If that app is stuck, the folder is
+        stuck with it. Pause syncing, or quit the app and open it again, then
+        install its updates. For a folder you use every day, choose the option
+        that keeps it downloaded.
       </p>
 
-      <h3>5. Spotlight indexing in the background</h3>
+      <h2 id="spotlight">6. Let Spotlight finish</h2>
       <p>
-        After big file operations, OS updates, or restoring from backup,{" "}
-        <code>mds_stores</code> can hammer the disk for hours. Check Activity
-        Monitor; if Spotlight is the culprit, let it finish overnight, or
-        force a clean re-index of a problem volume with{" "}
-        <code>sudo mdutil -E /Volumes/Name</code>.
-      </p>
-
-      <h3>6. A bloated Launch Services database</h3>
-      <p>
-        If the delay is specifically the pause before an{" "}
-        <strong>Open&nbsp;With</strong> menu appears, or duplicate entries in
-        it, the app-to-filetype database has gotten crusty. Rebuilding it is
-        safe:
+        After a macOS update, a restore or a large copy, Spotlight reads your
+        files again so you can search them. Apple says this{" "}
+        <a
+          href="https://support.apple.com/en-us/102321"
+          target="_blank"
+          rel="noreferrer"
+        >
+          can take hours or even days
+        </a>
+        , and goes faster when the Mac is plugged in and not in use. Press{" "}
+        <code>⌘Space</code>: if it is indexing, you see a progress bar at the
+        top. If it never ends on one disk, you can erase that disk&apos;s index
+        so it is built again:
       </p>
       <pre>
-        <code>
-          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
-          -kill -r -domain local -domain system -domain user
-        </code>
+        <code>sudo mdutil -E /Volumes/Name</code>
       </pre>
 
-      <h3>7. When all else fails: relaunch Finder</h3>
+      <h2 id="whole-mac">7. If the whole Mac is slow</h2>
       <p>
-        Finder is a long-running process that accumulates state. Hold{" "}
-        <kbd>⌥</kbd>, right-click the Finder icon in the Dock, and choose{" "}
-        <strong>Relaunch</strong>. It takes two seconds and clears a
-        surprising number of mystery slowdowns.
+        Then Finder is probably not the cause. Open System Settings &gt; General
+        &gt; Storage and make room if the disk is nearly full. Then open
+        Activity Monitor and sort by CPU to see what is keeping the Mac busy.
+        Names starting with <code>mds</code>{" "}belong to Spotlight.
       </p>
 
-      <h2>The part you can&apos;t fix with settings</h2>
+      <h2 id="huge">8. Very large folders</h2>
       <p>
-        There is also a structural reason Finder feels the way it does: it is
-        a general-purpose consumer application first. It prioritizes rich
-        previews, sync integration, and visual polish over raw listing speed,
-        and its rendering was never designed around the question{" "}
-        <em>
-          &quot;what if the user opens a directory with 100,000 entries and
-          starts scrolling immediately?&quot;
-        </em>{" "}
-        No checkbox changes that architecture.
+        With tens of thousands of files in one folder, you may do all of the
+        above and still wait. Splitting the folder helps in any app: by year,
+        by project or by first letter. If you can&apos;t, because a camera, a
+        program or a script fills it, list view sorted by name is the least
+        work for Finder.
       </p>
       <p>
-        That question is answerable, though - it is an engineering problem
-        with known solutions: virtualized lists that only render visible rows,
-        asynchronous metadata loading that never blocks the UI thread, and
-        GPU-accelerated drawing. We wrote about those techniques in{" "}
+        The other option is an app designed for big folders. That comes down to
+        three things: drawing only the rows on screen, loading details in the
+        background, and drawing on the GPU. We explain them in{" "}
         <Link href="/blog/what-makes-a-file-manager-fast">
-          What makes a file manager fast?
+          what makes a file manager fast
         </Link>
-        , and they are exactly how{" "}
-        <Link href="/">Shuffle</Link> - a free, open source, GPU-rendered
-        Finder alternative - stays instant in directories that make Finder
-        wheeze. If you have tuned every setting above and big folders still
-        feel heavy, the honest answer may be that you have outgrown Finder,
-        not that your Mac is slow.
+        . <Link href="/">Shuffle</Link>, which we make, works that way. It is
+        free and open source, and runs next to Finder, so you can open your
+        slowest folder in both and compare. For other choices, see{" "}
+        <Link href="/blog/best-finder-alternatives-macos">
+          the best macOS Finder alternatives
+        </Link>
+        .
+      </p>
+
+      <h2>Common questions</h2>
+      <h3>Does relaunching Finder delete anything?</h3>
+      <p>
+        No. It closes Finder&apos;s windows and starts it again. Your files and
+        the desktop come back as they were.
+      </p>
+      <h3>Why is Finder slow after a macOS update?</h3>
+      <p>
+        Usually because Spotlight is indexing again. Leave the Mac on and
+        plugged in, overnight if you can, before you change any settings.
+      </p>
+      <h3>Will a cleaning app fix a slow Finder?</h3>
+      <p>
+        Only if the disk is nearly full, and you can free up space yourself in
+        System Settings &gt; General &gt; Storage. Previews, folder sizes and
+        network drives are settings, and changing them is free.
       </p>
 
       <div className="callout">
         <p>
-          <strong>TL;DR</strong>{" "}- turn off icon previews and
-          &quot;Calculate all sizes,&quot; stop <code>.DS_Store</code>{" "}
-          writes on network shares, check your cloud sync client and
-          Spotlight, relaunch Finder - and if that&apos;s still not enough,
-          try a file manager built for speed, like{" "}
-          <Link href="/">Shuffle</Link> (free, open source).
+          <strong>TL;DR</strong>{" "}- relaunch Finder. In a slow folder, use
+          list view and turn off icon previews and &quot;Calculate all
+          sizes.&quot; On a network drive, make Finder skip .DS_Store files.
+          After an update, wait for Spotlight. If only huge folders are slow,
+          split them or open them in a file manager made for that, such as{" "}
+          <Link href="/">Shuffle</Link>{" "}(ours, free and open source).
         </p>
       </div>
     </>

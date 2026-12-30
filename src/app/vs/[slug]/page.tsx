@@ -7,7 +7,7 @@ import DownloadButton from "@/components/DownloadButton";
 import ComparisonTable from "@/components/ComparisonTable";
 import AnswerBlock from "@/components/AnswerBlock";
 import { comparisons, getComparison } from "@/lib/comparisons";
-import { site } from "@/lib/site";
+import { ogImage, site } from "@/lib/site";
 
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -37,6 +37,7 @@ export async function generateMetadata({
       description: c.description,
       url: `/vs/${c.slug}`,
       type: "article",
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
@@ -92,13 +93,10 @@ export default async function ComparisonPage({
           url: site.url,
           logo: { "@type": "ImageObject", url: `${site.url}/logo.png` },
         },
-        about: {
-          "@type": "SoftwareApplication",
-          name: "Shuffle",
-          operatingSystem: "macOS 12+",
-          applicationCategory: "DeveloperApplication",
-          url: site.url,
-        },
+        image: `${site.url}/og.jpg`,
+        // The full SoftwareApplication node is in the root layout's JSON-LD.
+        about: { "@id": `${site.url}/#app` },
+        ...(c.sources && { citation: c.sources.map((s) => s.url) }),
       },
       {
         "@type": "FAQPage",
@@ -167,6 +165,27 @@ export default async function ComparisonPage({
             <div className="mt-5">
               <ComparisonTable competitor={c.competitor} rows={c.rows} />
             </div>
+            {c.sources && (
+              <p className="mt-4 text-sm text-white/45">
+                {c.competitor} facts checked on{" "}
+                <time dateTime={c.updated}>{formatDate(c.updated)}</time>:{" "}
+                {c.sources.map((s, i) => (
+                  <span key={s.url}>
+                    {i > 0 && ", "}
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-2 transition-colors hover:text-white"
+                    >
+                      {s.label}
+                    </a>
+                  </span>
+                ))}
+                . &quot;Not listed&quot; means we found no mention of it there.
+                Shuffle is our app.
+              </p>
+            )}
           </section>
 
           {/* Verdict */}

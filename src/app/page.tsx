@@ -9,10 +9,12 @@ import Faq from "@/components/Faq";
 import Keyboard from "@/components/Keyboard";
 import WhatsNew from "@/components/WhatsNew";
 import Footer from "@/components/Footer";
+import { FaqJsonLd } from "@/components/JsonLd";
 
 export default function Home() {
   return (
     <>
+      <FaqJsonLd />
       <Nav />
       <main className="flex-1">
         <Hero />

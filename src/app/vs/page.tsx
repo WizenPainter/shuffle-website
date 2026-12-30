@@ -3,12 +3,12 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { comparisons } from "@/lib/comparisons";
-import { site } from "@/lib/site";
+import { ogImage, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Shuffle compared: Finder & Mac file manager alternatives",
   description:
-    "How Shuffle - a free, open source, GPU-rendered macOS file manager - compares to Finder, Path Finder, ForkLift, Marta, Commander One, and File Pilot.",
+    "How Shuffle - a free, open source, GPU-rendered macOS file manager - compares to Finder, Path Finder, ForkLift, Marta, Commander One, File Pilot and Nimble Commander.",
   alternates: { canonical: "/vs" },
   openGraph: {
     title: "Shuffle compared with other macOS file managers",
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
       "Honest, side-by-side comparisons of Shuffle vs Finder and the popular paid and free Mac file managers.",
     url: "/vs",
     type: "website",
+    images: [ogImage],
   },
 };
 

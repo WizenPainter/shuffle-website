@@ -7,7 +7,7 @@ import DownloadButton from "@/components/DownloadButton";
 import AnswerBlock from "@/components/AnswerBlock";
 import { getPost, posts } from "@/lib/blog";
 import { postComponents } from "@/content/blog";
-import { site } from "@/lib/site";
+import { ogImage, site } from "@/lib/site";
 
 export async function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -28,7 +28,9 @@ export async function generateMetadata({
       description: post.description,
       url: `/blog/${post.slug}`,
       type: "article",
+      images: [ogImage],
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [site.author],
       tags: post.tags,
     },
@@ -87,13 +89,8 @@ export default async function BlogPostPage({
           name: "The Shuffle blog",
           url: `${site.url}/blog`,
         },
-        about: {
-          "@type": "SoftwareApplication",
-          name: "Shuffle",
-          operatingSystem: "macOS 12+",
-          applicationCategory: "DeveloperApplication",
-          url: site.url,
-        },
+        // The full SoftwareApplication node is in the root layout's JSON-LD.
+        about: { "@id": `${site.url}/#app` },
       },
       {
         "@type": "BreadcrumbList",

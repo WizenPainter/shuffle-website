@@ -12,6 +12,8 @@ export default function robots(): MetadataRoute.Robots {
     "OAI-SearchBot", // ChatGPT search
     "ChatGPT-User", // ChatGPT live browsing
     "ClaudeBot", // Anthropic / Claude
+    "Claude-User", // Claude, when a user asks it to open a page
+    "Claude-SearchBot", // Claude search
     "Claude-Web",
     "anthropic-ai",
     "PerplexityBot", // Perplexity

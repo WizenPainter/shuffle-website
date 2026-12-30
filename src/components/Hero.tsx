@@ -45,7 +45,7 @@ export default function Hero() {
           >
             A native, GPU-rendered file manager for macOS that stays instant in
             folders of any size. Dual panes, a millisecond command palette, a
-            real preview pane, undo for every file operation, SFTP and cloud
+            real preview pane, undo for file operations, SFTP and cloud
             drives. No Electron, no jank, no price tag.
           </p>
 

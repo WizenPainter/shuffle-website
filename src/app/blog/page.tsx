@@ -3,6 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { posts } from "@/lib/blog";
+import { ogImage } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
       "Guides, comparisons, and deep dives on file managers - Finder alternatives, file-system history, and the engineering behind fast file browsing.",
     url: "/blog",
     type: "website",
+    images: [ogImage],
   },
 };
 
